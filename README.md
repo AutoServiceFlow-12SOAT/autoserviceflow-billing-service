@@ -119,7 +119,7 @@ autoserviceflow-billing-service/
 Clone o repositório [autoserviceflow-docs](https://github.com/AutoServiceFlow-12SOAT/autoserviceflow-docs) e execute:
 
 ```bash
-./scripts/run-all.sh
+scripts/run-all.sh
 ```
 
 Este script sobe toda a infraestrutura e todos os microsserviços automaticamente!
