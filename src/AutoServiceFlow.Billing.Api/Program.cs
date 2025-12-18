@@ -1,0 +1,46 @@
+using AutoServiceFlow.Billing.Api.Configurations;
+using AutoServiceFlow.Billing.Api.ExceptionHandlers;
+using AutoServiceFlow.Billing.Api.Middlewares;
+using AutoServiceFlow.Billing.Application;
+using AutoServiceFlow.Billing.Infrastructure;
+using AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Context;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddRateLimiting();
+builder.Services.AddSecurityServices();
+
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+builder.Services.AddHealthChecks();
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new() { Title = "AutoServiceFlow Billing Service", Version = "v1" });
+});
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+
+    await DatabaseSeeder.SeedAsync(app.Services);
+}
+
+app.UseExceptionHandler();
+app.UseSecurityMiddlewares(app.Environment);
+app.UseRateLimiter();
+app.UseIdempotency();
+
+app.MapApiEndpoints();
+app.MapHealthChecks("/health");
+
+app.Run();
+
+public partial class Program { }

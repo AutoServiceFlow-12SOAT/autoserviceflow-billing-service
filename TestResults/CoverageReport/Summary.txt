@@ -1,0 +1,100 @@
+Summary
+  Generated on: 17/12/2025 - 03:03:39
+  Coverage date: 17/12/2025 - 03:03:38
+  Parser: Cobertura
+  Assemblies: 5
+  Classes: 70
+  Files: 67
+  Line coverage: 91.2%
+  Covered lines: 1385
+  Uncovered lines: 132
+  Coverable lines: 1517
+  Total lines: 3603
+  Branch coverage: 88.1% (141 of 160)
+  Covered branches: 141
+  Total branches: 160
+  Method coverage: 96.2% (156 of 162)
+  Full method coverage: 95.6% (155 of 162)
+  Covered methods: 156
+  Fully covered methods: 155
+  Total methods: 162
+
+AutoServiceFlow.Billing.Api                                                                                                100%
+  AutoServiceFlow.Billing.Api.Configurations.EndpointExtensions                                                            100%
+  AutoServiceFlow.Billing.Api.Configurations.RateLimitingExtensions                                                        100%
+  AutoServiceFlow.Billing.Api.Configurations.SecurityExtensions                                                            100%
+  AutoServiceFlow.Billing.Api.Endpoints.Budgets.BudgetEndpoints                                                            100%
+  AutoServiceFlow.Billing.Api.Endpoints.Payments.PaymentEndpoints                                                          100%
+  AutoServiceFlow.Billing.Api.Endpoints.Webhooks.WebhookEndpoints                                                          100%
+  AutoServiceFlow.Billing.Api.ExceptionHandlers.GlobalExceptionHandler                                                     100%
+  AutoServiceFlow.Billing.Api.Middlewares.IdempotencyMiddleware                                                            100%
+  AutoServiceFlow.Billing.Api.Middlewares.IdempotencyMiddlewareExtensions                                                  100%
+
+AutoServiceFlow.Billing.Application                                                                                       98.1%
+  AutoServiceFlow.Billing.Application.Behaviors.ValidationBehavior<T1, T2>                                                 100%
+  AutoServiceFlow.Billing.Application.Common.PagedResult<T>                                                                100%
+  AutoServiceFlow.Billing.Application.Common.Result                                                                        100%
+  AutoServiceFlow.Billing.Application.Common.Result<T>                                                                     100%
+  AutoServiceFlow.Billing.Application.DependencyInjection                                                                    0%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.AddItem.AddBudgetItemHandler                               100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Approve.ApproveBudgetHandler                               100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Create.CreateBudgetHandler                                 100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Reject.RejectBudgetHandler                                 100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Queries.GetByCode.GetBudgetByCodeHandler                            100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Queries.GetById.GetBudgetByIdHandler                                100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Queries.GetByOrderId.GetBudgetByOrderIdHandler                      100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Queries.List.ListBudgetsHandler                                     100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Validators.AddBudgetItemValidator                                   100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Validators.ApproveBudgetValidator                                   100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Validators.CreateBudgetValidator                                    100%
+  AutoServiceFlow.Billing.Application.UseCases.Budgets.Validators.RejectBudgetValidator                                    100%
+  AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.Create.CreatePaymentHandler                               100%
+  AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.ProcessWebhook.ProcessWebhookHandler                      100%
+  AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.GetById.GetPaymentByIdHandler                              100%
+  AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.GetByOrderId.GetPaymentsByOrderIdHandler                   100%
+  AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.List.ListPaymentsHandler                                   100%
+  AutoServiceFlow.Billing.Application.UseCases.Payments.Validators.CreatePaymentValidator                                  100%
+  AutoServiceFlow.Billing.Application.UseCases.Payments.Validators.ProcessWebhookValidator                                 100%
+
+AutoServiceFlow.Billing.Application.Contracts                                                                              100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs.AddBudgetItemDTO                                           100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs.BudgetItemDTO                                              100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs.BudgetListItemDTO                                          100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs.BudgetListResponseDTO                                      100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs.BudgetRequestDTO                                           100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs.BudgetResponseDTO                                          100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs.PaymentListItemDTO                                        100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs.PaymentListResponseDTO                                    100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs.PaymentRequestDTO                                         100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs.PaymentResponseDTO                                        100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs.WebhookDataDTO                                            100%
+  AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs.WebhookPayloadDTO                                         100%
+
+AutoServiceFlow.Billing.Domain                                                                                            98.8%
+  AutoServiceFlow.Billing.Domain.Common.ValueObject                                                                        100%
+  AutoServiceFlow.Billing.Domain.Constants.BusinessRules                                                                     0%
+  AutoServiceFlow.Billing.Domain.Entities.AuditEntities.AuditLog                                                           100%
+  AutoServiceFlow.Billing.Domain.Entities.BudgetEntities.Budget                                                            100%
+  AutoServiceFlow.Billing.Domain.Entities.BudgetEntities.BudgetItem                                                        100%
+  AutoServiceFlow.Billing.Domain.Entities.IdempotencyEntities.IdempotencyKey                                               100%
+  AutoServiceFlow.Billing.Domain.Entities.PaymentEntities.Payment                                                          100%
+  AutoServiceFlow.Billing.Domain.Projections.BudgetProjections.BudgetListItemSnapshot                                      100%
+  AutoServiceFlow.Billing.Domain.Projections.PaymentProjections.PaymentListItemSnapshot                                    100%
+  AutoServiceFlow.Billing.Domain.ValueObjects.Budgets.BudgetCode                                                           100%
+  AutoServiceFlow.Billing.Domain.ValueObjects.Common.Money                                                                 100%
+  AutoServiceFlow.Billing.Domain.ValueObjects.Payments.ExternalPaymentId                                                   100%
+  AutoServiceFlow.Billing.Domain.ValueObjects.Payments.PaymentCode                                                         100%
+
+AutoServiceFlow.Billing.Infrastructure                                                                                    70.6%
+  AutoServiceFlow.Billing.Infrastructure.InfrastructureDependencyInjection                                                   0%
+  AutoServiceFlow.Billing.Infrastructure.Messaging.Consumers.OrderCancelledConsumer                                        100%
+  AutoServiceFlow.Billing.Infrastructure.Messaging.Consumers.OrderCreatedConsumer                                          100%
+  AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Configurations.BsonClassMaps                                  100%
+  AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Context.DatabaseSeeder                                          0%
+  AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Context.MongoDbContext                                        100%
+  AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Repositories.AuditRepositories.AuditRepository                100%
+  AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Repositories.BudgetRepositories.BudgetRepository              100%
+  AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Repositories.IdempotencyRepositories.IdempotencyRepository    100%
+  AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Repositories.PaymentRepositories.PaymentRepository            100%
+  AutoServiceFlow.Billing.Infrastructure.Services.AuditService                                                             100%
+  AutoServiceFlow.Billing.Infrastructure.Services.WebhookSignatureValidator                                               94.2%

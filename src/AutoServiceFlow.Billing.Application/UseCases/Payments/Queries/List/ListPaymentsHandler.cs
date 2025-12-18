@@ -1,0 +1,40 @@
+using AutoServiceFlow.Billing.Application.Common;
+using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Domain.Interfaces.PaymentInterfaces;
+using MediatR;
+
+namespace AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.List;
+
+public sealed class ListPaymentsHandler : IRequestHandler<ListPaymentsQuery, PaymentListResponseDTO>
+{
+    private readonly IPaymentRepository _paymentRepository;
+
+    public ListPaymentsHandler(IPaymentRepository paymentRepository)
+    {
+        _paymentRepository = paymentRepository;
+    }
+
+    public async Task<PaymentListResponseDTO> Handle(ListPaymentsQuery query, CancellationToken ct)
+    {
+        var items = await _paymentRepository.GetAllAsync(query.Page, query.PageSize, ct);
+        var totalCount = await _paymentRepository.CountAsync(ct);
+        var totalPages = (int)Math.Ceiling((double)totalCount / query.PageSize);
+
+        return new PaymentListResponseDTO(
+            items.Select(p => new PaymentListItemDTO(
+                p.Id,
+                p.Code,
+                p.OrderCode,
+                p.ClientName,
+                p.Amount,
+                p.Status.ToString(),
+                p.Method.ToString(),
+                p.CreatedAt,
+                p.CompletedAt)),
+            query.Page,
+            query.PageSize,
+            totalCount,
+            totalPages);
+    }
+}
+

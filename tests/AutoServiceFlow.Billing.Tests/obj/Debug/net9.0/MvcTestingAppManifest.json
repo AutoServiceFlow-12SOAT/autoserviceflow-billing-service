@@ -1,0 +1,8 @@
+{
+  "AutoServiceFlow.Billing.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-billing-service\/src\/AutoServiceFlow.Billing.Api",
+  "AutoServiceFlow.Billing.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-billing-service\/src\/AutoServiceFlow.Billing.Application.Contracts",
+  "AutoServiceFlow.Billing.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-billing-service\/src\/AutoServiceFlow.Billing.Application",
+  "AutoServiceFlow.Billing.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-billing-service\/src\/AutoServiceFlow.Billing.Domain",
+  "AutoServiceFlow.Billing.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-billing-service\/src\/AutoServiceFlow.Billing.Infrastructure",
+  "AutoServiceFlow.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-contracts\/src\/AutoServiceFlow.Contracts"
+}

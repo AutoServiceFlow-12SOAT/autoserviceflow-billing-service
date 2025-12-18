@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoServiceFlow.Billing.Domain\AutoServiceFlow.Billing.Domain.csproj" />
+    <ProjectReference Include="..\AutoServiceFlow.Billing.Application.Contracts\AutoServiceFlow.Billing.Application.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\autoserviceflow-contracts\src\AutoServiceFlow.Contracts\AutoServiceFlow.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+    <PackageReference Include="MassTransit.Abstractions" Version="8.2.5" />
+    <PackageReference Include="MediatR" Version="12.4.1" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
