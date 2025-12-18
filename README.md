@@ -1,39 +1,73 @@
 # 💳 AutoServiceFlow - Billing Service
 
 > **Microsserviço de Faturamento e Pagamentos**  
-> Tech Challenge FIAP - Fase 4
+> Tech Challenge FIAP - Fase 4 | Pós-Tech Software Architecture
 
 ## 📋 Descrição
 
-O **Billing Service** é o microsserviço responsável pela gestão financeira do sistema. Gerencia orçamentos, aprovações, pagamentos e integração com gateways de pagamento (Mercado Pago).
+O **Billing Service** é o microsserviço responsável pela gestão financeira do sistema. Gerencia orçamentos, aprovações, pagamentos e integração com gateways de pagamento (Mercado Pago), com suporte a **idempotência** para operações críticas.
 
 ## 🏗️ Arquitetura
 
-O projeto segue os princípios de **Clean Architecture** com as seguintes camadas:
+O projeto segue os princípios de **Clean Architecture**:
 
+```mermaid
+graph TB
+    subgraph "API Layer"
+        A[Endpoints]
+        B[Idempotency Middleware]
+        C[Exception Handlers]
+    end
+    
+    subgraph "Application Layer"
+        D[Use Cases]
+        E[Handlers]
+        F[Validators]
+    end
+    
+    subgraph "Domain Layer"
+        G[Entities]
+        H[Value Objects]
+        I[Business Rules]
+    end
+    
+    subgraph "Infrastructure Layer"
+        J[MongoDB Repositories]
+        K[Audit Service]
+        L[Messaging]
+    end
+    
+    A --> D
+    D --> G
+    G --> J
+    L --> M[RabbitMQ]
 ```
-┌─────────────────────────────────────────────────────┐
-│                    API Layer                        │
-│  (Endpoints, Middlewares, Idempotency)              │
-└─────────────────────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────┐
-│              Application Layer                       │
-│  (Use Cases, Handlers, Validators, Services)        │
-└─────────────────────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────┐
-│                Domain Layer                          │
-│  (Entities, Value Objects, Business Rules)          │
-└─────────────────────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────┐
-│            Infrastructure Layer                      │
-│  (MongoDB Repositories, Audit Service)              │
-└─────────────────────────────────────────────────────┘
+
+## 🔄 Saga Pattern - Fluxo de Eventos
+
+Este serviço participa da **Saga Coreografada** como responsável pelo faturamento:
+
+```mermaid
+sequenceDiagram
+    participant OS as OS Service
+    participant B as Billing Service
+    participant E as Execution Service
+    participant MP as Mercado Pago
+    
+    OS->>B: OrderCreatedEvent
+    Note over B: Gera orçamento automático
+    B->>OS: BudgetGeneratedEvent
+    
+    rect rgb(200, 230, 200)
+        Note over B: Cliente aprova orçamento
+        B->>OS: BudgetApprovedEvent
+        B->>E: BudgetApprovedEvent
+    end
+    
+    MP->>B: Webhook (Pagamento)
+    Note over B: Processa pagamento
+    B->>OS: PaymentConfirmedEvent
+    B->>E: PaymentConfirmedEvent
 ```
 
 ## 🛠️ Tecnologias
@@ -45,6 +79,8 @@ O projeto segue os princípios de **Clean Architecture** com as seguintes camada
 | MongoDB | 7+ | Banco de dados NoSQL |
 | MediatR | 12.x | Padrão Mediator (CQRS) |
 | FluentValidation | 11.x | Validação de DTOs |
+| MassTransit | 8.x | Message Broker abstraction |
+| RabbitMQ | 3.x | Message Broker |
 | Swagger/OpenAPI | 6.x | Documentação da API |
 
 ## 📁 Estrutura do Projeto
@@ -53,50 +89,27 @@ O projeto segue os princípios de **Clean Architecture** com as seguintes camada
 autoserviceflow-billing-service/
 ├── src/
 │   ├── AutoServiceFlow.Billing.Api/          # API Layer
-│   │   ├── Configurations/                   # Extensões de configuração
 │   │   ├── Endpoints/                        # Minimal APIs
 │   │   │   ├── Budgets/                      # Endpoints de orçamentos
 │   │   │   ├── Payments/                     # Endpoints de pagamentos
 │   │   │   └── Webhooks/                     # Webhooks (Mercado Pago)
 │   │   ├── Middlewares/                      # Idempotency Middleware
-│   │   ├── ExceptionHandlers/               # Tratamento global de erros
-│   │   └── Program.cs                       # Entry point
+│   │   └── Program.cs                        # Entry point
 │   │
 │   ├── AutoServiceFlow.Billing.Application/  # Application Layer
-│   │   ├── Behaviors/                        # MediatR Behaviors
-│   │   ├── Services/                         # Interfaces de serviços
 │   │   └── UseCases/                         # Commands/Queries Handlers
-│   │       ├── Budgets/                      # Use cases de orçamentos
-│   │       └── Payments/                     # Use cases de pagamentos
-│   │
-│   ├── AutoServiceFlow.Billing.Application.Contracts/ # DTOs
-│   │   └── DTOs/
-│   │       ├── BudgetDTOs/                   # DTOs de orçamentos
-│   │       └── PaymentDTOs/                  # DTOs de pagamentos
 │   │
 │   ├── AutoServiceFlow.Billing.Domain/       # Domain Layer
-│   │   ├── Entities/
-│   │   │   ├── BudgetEntities/              # Budget, BudgetItem
-│   │   │   ├── PaymentEntities/             # Payment
-│   │   │   ├── AuditEntities/               # AuditLog
-│   │   │   └── IdempotencyEntities/         # IdempotencyKey
-│   │   ├── ValueObjects/                     # Money, BudgetCode, etc.
-│   │   ├── Enums/                            # BudgetStatus, PaymentStatus
-│   │   ├── Constants/                        # Business Rules
+│   │   ├── Entities/                         # Budget, Payment, AuditLog
+│   │   ├── ValueObjects/                     # Money, BudgetCode
 │   │   └── Interfaces/                       # Contratos de repositórios
 │   │
 │   └── AutoServiceFlow.Billing.Infrastructure/ # Infrastructure Layer
-│       ├── Persistence/
-│       │   └── MongoDB/                      # Repositories MongoDB
-│       └── Services/                         # AuditService, Validators
+│       ├── Persistence/MongoDB/              # Repositories MongoDB
+│       └── Messaging/                        # Consumers RabbitMQ
 │
-├── tests/
-│   └── AutoServiceFlow.Billing.Tests/        # Testes unitários e integração
-│
-├── k8s/                                      # Manifests Kubernetes
-├── Dockerfile                                # Build da imagem
-├── docker-compose.yml                        # Ambiente local
-└── AutoServiceFlow.Billing.sln               # Solution file
+└── tests/
+    └── AutoServiceFlow.Billing.Tests/        # Testes unitários e integração
 ```
 
 ## 🚀 Como Executar
@@ -104,24 +117,19 @@ autoserviceflow-billing-service/
 ### Pré-requisitos
 
 - .NET 9.0 SDK
-- Docker (para MongoDB)
-- Visual Studio 2022 / VS Code / Rider
+- Docker (para MongoDB e RabbitMQ)
 
 ### Ambiente Local
 
 ```bash
-# 1. Subir o MongoDB
+# 1. Subir infraestrutura
 docker-compose up -d
 
 # 2. Executar a API
 dotnet run --project src/AutoServiceFlow.Billing.Api
 ```
 
-A API estará disponível em: `https://localhost:5002`
-
-### Swagger
-
-Acesse a documentação interativa em: `https://localhost:5002/swagger`
+A API estará disponível em: `http://localhost:5045`
 
 ## 📡 Endpoints
 
@@ -143,9 +151,7 @@ Acesse a documentação interativa em: `https://localhost:5002/swagger`
 |--------|----------|-----------|
 | GET | `/api/payments` | Listar pagamentos (paginado) |
 | GET | `/api/payments/{id}` | Buscar pagamento por ID |
-| GET | `/api/payments/order/{orderId}` | Buscar por ordem de serviço |
 | POST | `/api/payments` | Criar novo pagamento |
-| POST | `/api/payments/{id}/process` | Processar pagamento |
 
 ### Webhooks (`/api/webhooks`)
 
@@ -169,11 +175,79 @@ Content-Type: application/json
 }
 ```
 
-A mesma requisição com a mesma `X-Idempotency-Key` retornará o resultado original, evitando duplicação.
+## 📊 Diagrama de Entidades
+
+```mermaid
+erDiagram
+    BUDGET ||--o{ BUDGET_ITEM : contains
+    BUDGET ||--o| PAYMENT : generates
+    
+    BUDGET {
+        guid Id PK
+        string Code
+        guid OrderId
+        string ClientName
+        string VehicleDescription
+        enum Status
+        decimal TotalValue
+        datetime CreatedAt
+        datetime ExpiresAt
+    }
+    
+    BUDGET_ITEM {
+        string Description
+        int Quantity
+        decimal UnitPrice
+        decimal TotalPrice
+    }
+    
+    PAYMENT {
+        guid Id PK
+        string Code
+        guid BudgetId FK
+        guid OrderId
+        decimal Amount
+        enum Method
+        enum Status
+        string ExternalPaymentId
+        datetime PaidAt
+    }
+```
+
+## 📈 Fluxo de Negócio
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft: Orçamento criado
+    Draft --> Approved: Cliente aprova
+    Draft --> Rejected: Cliente rejeita
+    Draft --> Expired: Tempo expirado
+    
+    Approved --> PaymentPending: Gera pagamento
+    PaymentPending --> Paid: Webhook confirmado
+    PaymentPending --> Failed: Pagamento falhou
+```
+
+## 📨 Eventos do Saga
+
+### Eventos Publicados
+
+| Evento | Quando |
+|--------|--------|
+| `BudgetGeneratedEvent` | Orçamento criado automaticamente |
+| `BudgetApprovedEvent` | Cliente aprova orçamento |
+| `BudgetRejectedEvent` | Cliente rejeita orçamento |
+| `PaymentConfirmedEvent` | Pagamento confirmado via webhook |
+| `PaymentFailedEvent` | Pagamento falhou |
+
+### Eventos Consumidos
+
+| Evento | Ação |
+|--------|------|
+| `OrderCreatedEvent` | Gera orçamento automático |
+| `OrderCancelledEvent` | Cancela orçamento pendente |
 
 ## 🧪 Testes
-
-### Executar Testes
 
 ```bash
 # Rodar todos os testes
@@ -190,124 +264,37 @@ dotnet test --filter "Category=Integration"
 
 | Métrica | Valor |
 |---------|-------|
-| **Cobertura Total** | 92.5% ✅ |
-| **Testes Unitários** | 459 |
-| **Testes de Integração** | 32 (com Testcontainers.MongoDb) |
-
-### Tipos de Testes
-
-- **Unitários**: Entidades, Value Objects, Handlers, Validators, Services
-- **Integração**: Repositories com `Testcontainers.MongoDb`
+| **Cobertura Total** | 91.2% ✅ |
+| **Testes** | 497 |
 
 ## 🔧 Configuração
 
 ### Variáveis de Ambiente
 
-| Variável | Descrição | Padrão |
-|----------|-----------|--------|
-| `MongoDB__ConnectionString` | String de conexão MongoDB | - |
-| `MongoDB__DatabaseName` | Nome do banco de dados | autoserviceflow_billing |
-| `MercadoPago__WebhookSecret` | Secret para validar webhooks | - |
-| `ASPNETCORE_ENVIRONMENT` | Ambiente | Development |
-
-### appsettings.json
-
-```json
-{
-  "MongoDB": {
-    "ConnectionString": "mongodb://localhost:27017",
-    "DatabaseName": "autoserviceflow_billing"
-  },
-  "MercadoPago": {
-    "WebhookSecret": "your-secret-here"
-  },
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information"
-    }
-  }
-}
-```
+| Variável | Descrição |
+|----------|-----------|
+| `MongoDB__ConnectionString` | String de conexão MongoDB |
+| `MongoDB__DatabaseName` | Nome do banco de dados |
+| `RabbitMQ__Host` | Host do RabbitMQ |
+| `MercadoPago__WebhookSecret` | Secret para validar webhooks |
 
 ## 🐳 Docker
 
-### Build da Imagem
-
 ```bash
 docker build -t autoserviceflow-billing-service .
+docker run -p 5045:8080 autoserviceflow-billing-service
 ```
 
-### Executar Container
-
-```bash
-docker run -p 5002:8080 \
-  -e MongoDB__ConnectionString="mongodb://host.docker.internal:27017" \
-  autoserviceflow-billing-service
-```
-
-## 📊 Diagrama de Entidades
+## 📈 Health Checks
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                          Budget                                  │
-│                                                                  │
-│  - Id (Guid)                                                    │
-│  - Code (BudgetCode)           ┌─────────────────────────────┐  │
-│  - OrderId (Guid)              │        BudgetItem           │  │
-│  - ClientName (string)    ────▶│  - Description              │  │
-│  - VehicleDescription          │  - Quantity                 │  │
-│  - Status (BudgetStatus)       │  - UnitPrice (Money)        │  │
-│  - Items (List<BudgetItem>)    │  - TotalPrice (Money)       │  │
-│  - TotalValue (Money)          └─────────────────────────────┘  │
-│  - CreatedAt                                                    │
-│  - ExpiresAt                                                    │
-│  - ApprovedAt / RejectedAt                                      │
-└─────────────────────────────────────────────────────────────────┘
-                    │
-                    │ (após aprovação)
-                    ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                          Payment                                 │
-│                                                                  │
-│  - Id (Guid)                                                    │
-│  - Code (PaymentCode)                                           │
-│  - BudgetId (Guid)                                              │
-│  - OrderId (Guid)                                               │
-│  - Amount (Money)                                               │
-│  - Method (PaymentMethod)                                       │
-│  - Status (PaymentStatus)                                       │
-│  - ExternalPaymentId (integração MP)                            │
-│  - CreatedAt                                                    │
-│  - PaidAt                                                       │
-└─────────────────────────────────────────────────────────────────┘
+GET /health          # Health check geral
+GET /health/ready    # Readiness (MongoDB + RabbitMQ)
+GET /health/live     # Liveness
 ```
-
-## 📈 Fluxo de Negócio
-
-```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│   Receber    │────▶│   Aprovar    │────▶│   Gerar      │────▶│   Confirmar  │
-│  Orçamento   │     │  Orçamento   │     │  Pagamento   │     │  Pagamento   │
-│              │     │              │     │              │     │  (Webhook)   │
-│  Draft       │     │  Approved    │     │  Pending     │     │  Paid        │
-└──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
-       │                    │
-       ▼                    ▼
-┌──────────────┐     ┌──────────────┐
-│   Expirar    │     │   Rejeitar   │
-│  Orçamento   │     │  Orçamento   │
-│              │     │              │
-│  Expired     │     │  Rejected    │
-└──────────────┘     └──────────────┘
-```
-
-## 📝 Licença
-
-Este projeto faz parte do Tech Challenge FIAP - Pós-Tech Software Architecture.
 
 ---
 
 **Autor:** Rafael Henrique Barbosa Pereira (RM366243)  
 **Instituição:** FIAP - Pós-Tech Software Architecture  
 **Fase:** 4 - Arquitetura de Microsserviços
-
