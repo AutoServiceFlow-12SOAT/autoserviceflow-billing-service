@@ -67,3 +67,4 @@
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-billing-service/src/AutoServiceFlow.Billing.Api/bin/Debug/net9.0/AutoServiceFlow.Contracts.pdb
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-billing-service/src/AutoServiceFlow.Billing.Api/bin/Debug/net9.0/HealthChecks.MongoDb.dll
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-billing-service/src/AutoServiceFlow.Billing.Api/bin/Debug/net9.0/HealthChecks.Rabbitmq.dll
+/Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-billing-service/src/AutoServiceFlow.Billing.Api/obj/Debug/net9.0/AutoServiceFlow.Billing.Api.sourcelink.json

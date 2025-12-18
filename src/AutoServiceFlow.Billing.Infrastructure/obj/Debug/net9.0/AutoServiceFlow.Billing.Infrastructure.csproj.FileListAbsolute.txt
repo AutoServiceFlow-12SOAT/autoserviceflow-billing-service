@@ -19,3 +19,4 @@
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-billing-service/src/AutoServiceFlow.Billing.Infrastructure/obj/Debug/net9.0/ref/AutoServiceFlow.Billing.Infrastructure.dll
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-billing-service/src/AutoServiceFlow.Billing.Infrastructure/bin/Debug/net9.0/AutoServiceFlow.Contracts.dll
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-billing-service/src/AutoServiceFlow.Billing.Infrastructure/bin/Debug/net9.0/AutoServiceFlow.Contracts.pdb
+/Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-billing-service/src/AutoServiceFlow.Billing.Infrastructure/obj/Debug/net9.0/AutoServiceFlow.Billing.Infrastructure.sourcelink.json
