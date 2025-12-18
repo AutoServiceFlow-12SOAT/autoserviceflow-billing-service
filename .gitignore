@@ -17,3 +17,13 @@ obj/
 .idea/
 .vscode/
 *.swp
+
+# Test Results
+TestResults/
+**/TestResults/
+
+# Build outputs
+bin/
+obj/
+**/bin/
+**/obj/
