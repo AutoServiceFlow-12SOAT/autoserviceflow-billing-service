@@ -1,6 +1,7 @@
 using AutoServiceFlow.Billing.Api.Configurations;
 using AutoServiceFlow.Billing.Api.ExceptionHandlers;
 using AutoServiceFlow.Billing.Api.Middlewares;
+using AutoServiceFlow.Billing.Api.Services;
 using AutoServiceFlow.Billing.Application;
 using AutoServiceFlow.Billing.Infrastructure;
 using AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Context;
@@ -11,6 +12,10 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddRateLimiting();
 builder.Services.AddSecurityServices();
+builder.Services.AddJwtAuthentication(builder.Configuration);
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
@@ -35,6 +40,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseExceptionHandler();
 app.UseSecurityMiddlewares(app.Environment);
+app.UseJwtAuthentication();
 app.UseRateLimiter();
 app.UseIdempotency();
 

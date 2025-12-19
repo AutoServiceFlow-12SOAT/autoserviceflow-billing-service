@@ -13,7 +13,8 @@ public static class PaymentEndpoints
     {
         var group = app.MapGroup("/api/payments")
             .WithTags("Payments")
-            .RequireRateLimiting("payments");
+            .RequireRateLimiting("payments")
+            .RequireAuthorization();
 
         group.MapGet("/", async (int page, int pageSize, ISender sender) =>
         {
@@ -21,7 +22,8 @@ public static class PaymentEndpoints
             return Results.Ok(result);
         })
         .WithName("ListPayments")
-        .Produces<PaymentListResponseDTO>();
+        .Produces<PaymentListResponseDTO>()
+        .RequireAuthorization("TechnicianOrAdmin");
 
         group.MapGet("/{id:guid}", async (Guid id, ISender sender) =>
         {
@@ -29,7 +31,8 @@ public static class PaymentEndpoints
             return Results.Ok(result);
         })
         .WithName("GetPaymentById")
-        .Produces<PaymentResponseDTO>();
+        .Produces<PaymentResponseDTO>()
+        .RequireAuthorization("Authenticated");
 
         group.MapGet("/order/{orderId:guid}", async (Guid orderId, int page, int pageSize, ISender sender) =>
         {
@@ -37,7 +40,8 @@ public static class PaymentEndpoints
             return Results.Ok(result);
         })
         .WithName("GetPaymentsByOrderId")
-        .Produces<PaymentListResponseDTO>();
+        .Produces<PaymentListResponseDTO>()
+        .RequireAuthorization("Authenticated");
 
         group.MapPost("/", async (PaymentRequestDTO request, ISender sender) =>
         {
@@ -47,6 +51,7 @@ public static class PaymentEndpoints
                 : Results.BadRequest(new { error = result.Error });
         })
         .WithName("CreatePayment")
-        .Produces<PaymentResponseDTO>(StatusCodes.Status201Created);
+        .Produces<PaymentResponseDTO>(StatusCodes.Status201Created)
+        .RequireAuthorization("TechnicianOrAdmin");
     }
 }

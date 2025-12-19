@@ -41,6 +41,7 @@ public static class WebhookEndpoints
                 ? Results.Ok()
                 : Results.BadRequest(new { error = result.Error });
         })
-        .WithName("MercadoPagoWebhook");
+        .WithName("MercadoPagoWebhook")
+        .AllowAnonymous();
     }
 }

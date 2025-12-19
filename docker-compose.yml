@@ -27,6 +27,9 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__MongoDb=mongodb://mongodb:27017
       - MongoDb__DatabaseName=billing_dev_db
+      - JWT_SECRET_KEY=autoserviceflow-dev-secret-key-min-32-chars!
+      - JWT_ISSUER=autoserviceflow-auth
+      - JWT_AUDIENCE=autoserviceflow-services
     depends_on:
       mongodb:
         condition: service_healthy
