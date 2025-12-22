@@ -304,6 +304,76 @@ GET /health/ready    # Readiness (MongoDB + RabbitMQ)
 GET /health/live     # Liveness
 ```
 
+## 📊 Observabilidade
+
+O serviço possui integração completa com **OpenTelemetry** e **Serilog** para observabilidade:
+
+### OpenTelemetry (Traces + Metrics)
+
+```mermaid
+graph LR
+    subgraph "Billing Service"
+        A[HTTP Request] --> B[AspNetCore Instrumentation]
+        B --> C[MongoDB Instrumentation]
+        C --> D[HttpClient Instrumentation]
+    end
+    
+    D --> E[OTLP Exporter]
+    E --> F[New Relic]
+```
+
+**Instrumentações:**
+- `AspNetCore` - Traces de requisições HTTP
+- `MongoDB` - Traces de operações MongoDB
+- `HttpClient` - Traces de chamadas externas (Mercado Pago)
+
+**Métricas:**
+- Runtime (.NET metrics)
+- Process (CPU, Memory)
+- ASP.NET Core (requests, latência)
+
+### Serilog (Logs Estruturados)
+
+```json
+{
+  "Timestamp": "2025-12-22T00:00:00Z",
+  "Level": "Information",
+  "MessageTemplate": "Budget {BudgetCode} approved",
+  "Properties": {
+    "BudgetCode": "BUD-2025-001",
+    "Amount": 1500.00,
+    "CorrelationId": "abc-123",
+    "ServiceName": "billing-service"
+  }
+}
+```
+
+### Configuração
+
+```bash
+# Variáveis de ambiente para New Relic
+NEW_RELIC_LICENSE_KEY=your-license-key
+
+# Ou via appsettings.json
+{
+  "OpenTelemetry": {
+    "Exporter": "otlp",
+    "NewRelic": {
+      "LicenseKey": "your-license-key"
+    }
+  }
+}
+```
+
+### Dashboards New Relic
+
+| Dashboard | Descrição |
+|-----------|-----------|
+| Visão Geral | Métricas agregadas dos 3 microsserviços |
+| Billing Service | Métricas específicas deste serviço |
+| Métricas de Negócio | Orçamentos, pagamentos, webhooks |
+| SLOs & Health | SLOs de latência e erros |
+
 ---
 
 **Autor:** Rafael Henrique Barbosa Pereira (RM366243)  
