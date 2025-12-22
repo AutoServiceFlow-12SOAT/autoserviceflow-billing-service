@@ -5,11 +5,15 @@ using AutoServiceFlow.Billing.Api.Services;
 using AutoServiceFlow.Billing.Application;
 using AutoServiceFlow.Billing.Infrastructure;
 using AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Context;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddSerilogLogging("billing-service");
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddOpenTelemetryObservability(builder.Configuration, "billing-service");
 builder.Services.AddRateLimiting();
 builder.Services.AddSecurityServices();
 builder.Services.AddJwtAuthentication(builder.Configuration);
@@ -39,6 +43,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseExceptionHandler();
+app.UseSerilogRequestLogging();
 app.UseSecurityMiddlewares(app.Environment);
 app.UseJwtAuthentication();
 app.UseRateLimiter();
