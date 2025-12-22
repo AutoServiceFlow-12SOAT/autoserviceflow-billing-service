@@ -46,7 +46,6 @@ jobs:
       - name: Run tests with coverage
         run: |
           dotnet test --configuration Release --no-build \
-            --filter "FullyQualifiedName!~Integration" \
             --collect:"XPlat Code Coverage" \
             --results-directory ./TestResults \
             --logger "trx;LogFileName=test-results.trx"
