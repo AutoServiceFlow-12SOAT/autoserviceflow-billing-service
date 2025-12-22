@@ -82,6 +82,28 @@ sequenceDiagram
 | MassTransit | 8.x | Message Broker abstraction |
 | RabbitMQ | 3.x | Message Broker |
 | Swagger/OpenAPI | 6.x | Documentação da API |
+| Mercado Pago API | v1 | Gateway de Pagamentos |
+
+## 🔒 Isolamento de Banco de Dados
+
+> ⚠️ **Requisito:** "Nenhum serviço pode acessar diretamente o banco de outro serviço."
+
+Este serviço acessa **exclusivamente** seu próprio banco MongoDB (`billing`). A comunicação com outros serviços (OS Service, Execution Service) é feita **apenas via RabbitMQ (eventos)**:
+
+```mermaid
+graph LR
+    BILL[Billing Service] --> MONGO[(MongoDB<br/>billing)]
+    BILL -.->|Eventos| RMQ[RabbitMQ]
+    
+    OS[OS Service] -.->|Eventos| RMQ
+    EXEC[Execution Service] -.->|Eventos| RMQ
+    
+    style MONGO fill:#4db33d,color:#fff
+    style RMQ fill:#ff6600,color:#fff
+```
+
+**Eventos publicados:** `BudgetGeneratedEvent`, `BudgetApprovedEvent`, `PaymentConfirmedEvent`  
+**Eventos consumidos:** `OrderCreatedEvent`, `OrderCancelledEvent`
 
 ## 📁 Estrutura do Projeto
 
@@ -278,9 +300,9 @@ dotnet test --filter "Category=Integration"
 | **Cobertura Total** | 91.2% ✅ |
 | **Testes** | 497 |
 
-## 💳 Integração Mercado Pago
+## 💳 Integração Mercado Pago (OBRIGATÓRIA)
 
-O Billing Service possui integração completa com o **Mercado Pago** para processamento de pagamentos:
+O Billing Service possui integração completa com o **Mercado Pago** para processamento de pagamentos, conforme **requisito obrigatório** do Tech Challenge:
 
 ### Fluxo de Pagamento
 
