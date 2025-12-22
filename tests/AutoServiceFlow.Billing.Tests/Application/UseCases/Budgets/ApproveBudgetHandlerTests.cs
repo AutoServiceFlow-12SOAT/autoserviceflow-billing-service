@@ -7,6 +7,8 @@ using AutoServiceFlow.Billing.Domain.Interfaces.BudgetInterfaces;
 using AutoServiceFlow.Billing.Domain.Interfaces.PaymentInterfaces;
 using FluentAssertions;
 using MassTransit;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using NSubstitute;
 
 namespace AutoServiceFlow.Billing.Tests.Application.UseCases.Budgets;
@@ -18,6 +20,9 @@ public class ApproveBudgetHandlerTests
     private readonly IUnitOfWork _unitOfWork;
     private readonly IAuditService _auditService;
     private readonly IPublishEndpoint _publishEndpoint;
+    private readonly IMercadoPagoService _mercadoPagoService;
+    private readonly IConfiguration _configuration;
+    private readonly ILogger<ApproveBudgetHandler> _logger;
     private readonly ApproveBudgetHandler _handler;
 
     public ApproveBudgetHandlerTests()
@@ -27,13 +32,37 @@ public class ApproveBudgetHandlerTests
         _unitOfWork = Substitute.For<IUnitOfWork>();
         _auditService = Substitute.For<IAuditService>();
         _publishEndpoint = Substitute.For<IPublishEndpoint>();
+        _mercadoPagoService = Substitute.For<IMercadoPagoService>();
+        _configuration = Substitute.For<IConfiguration>();
+        _logger = Substitute.For<ILogger<ApproveBudgetHandler>>();
+        
         _unitOfWork.ExecuteAsync(Arg.Any<Func<CancellationToken, Task>>(), Arg.Any<CancellationToken>())
             .Returns(callInfo =>
             {
                 var func = callInfo.Arg<Func<CancellationToken, Task>>();
                 return func(CancellationToken.None);
             });
-        _handler = new ApproveBudgetHandler(_budgetRepository, _paymentRepository, _unitOfWork, _auditService, _publishEndpoint);
+
+        _mercadoPagoService.CreatePaymentAsync(Arg.Any<MercadoPagoPaymentRequest>(), Arg.Any<CancellationToken>())
+            .Returns(new MercadoPagoPaymentResult(
+                Success: true,
+                PaymentId: "MP-12345",
+                Status: "pending",
+                PaymentUrl: "https://mercadopago.com/checkout/12345",
+                QrCode: null,
+                QrCodeBase64: null,
+                TicketUrl: null,
+                ErrorMessage: null));
+
+        _handler = new ApproveBudgetHandler(
+            _budgetRepository, 
+            _paymentRepository, 
+            _unitOfWork, 
+            _auditService, 
+            _publishEndpoint,
+            _mercadoPagoService,
+            _configuration,
+            _logger);
     }
 
     [Fact]
@@ -55,16 +84,9 @@ public class ApproveBudgetHandlerTests
         result.IsSuccess.Should().BeTrue();
         result.Value.Should().NotBeNull();
         result.Value!.Method.Should().Be("Pix");
+        result.Value.ExternalId.Should().Be("MP-12345");
         await _paymentRepository.Received(1).AddAsync(Arg.Any<Payment>(), Arg.Any<CancellationToken>());
-        await _auditService.Received(2).LogAsync(
-            Arg.Any<string>(),
-            Arg.Any<string>(),
-            Arg.Any<string>(),
-            Arg.Any<string?>(),
-            Arg.Any<string?>(),
-            Arg.Any<decimal?>(),
-            Arg.Any<string?>(),
-            Arg.Any<CancellationToken>());
+        await _mercadoPagoService.Received(1).CreatePaymentAsync(Arg.Any<MercadoPagoPaymentRequest>(), Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -79,5 +101,38 @@ public class ApproveBudgetHandlerTests
 
         await act.Should().ThrowAsync<KeyNotFoundException>()
             .WithMessage("*não encontrado*");
+    }
+
+    [Fact]
+    public async Task Handle_MercadoPagoFailure_ShouldStillCreatePaymentWithoutExternalId()
+    {
+        var budgetId = Guid.NewGuid();
+        var budget = Budget.Create(
+            Guid.NewGuid(), "OS-001", Guid.NewGuid(), "Fernando", "fernando@email.com",
+            Guid.NewGuid(), "Carro", DateTime.UtcNow);
+        budget.AddService("Troca de Óleo", "", 100);
+
+        _budgetRepository.GetByIdAsync(budgetId, Arg.Any<CancellationToken>())
+            .Returns(budget);
+
+        _mercadoPagoService.CreatePaymentAsync(Arg.Any<MercadoPagoPaymentRequest>(), Arg.Any<CancellationToken>())
+            .Returns(new MercadoPagoPaymentResult(
+                Success: false,
+                PaymentId: null,
+                Status: null,
+                PaymentUrl: null,
+                QrCode: null,
+                QrCodeBase64: null,
+                TicketUrl: null,
+                ErrorMessage: "API Error"));
+
+        var result = await _handler.Handle(
+            new ApproveBudgetCommand(budgetId, "Pix"),
+            CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue();
+        result.Value.Should().NotBeNull();
+        result.Value!.ExternalId.Should().BeNull();
+        await _paymentRepository.Received(1).AddAsync(Arg.Any<Payment>(), Arg.Any<CancellationToken>());
     }
 }

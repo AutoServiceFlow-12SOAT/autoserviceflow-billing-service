@@ -38,6 +38,8 @@ public static class InfrastructureDependencyInjection
         services.AddScoped<IAuditService, AuditService>();
         services.AddSingleton<IWebhookSignatureValidator, WebhookSignatureValidator>();
 
+        services.AddHttpClient<IMercadoPagoService, MercadoPagoService>();
+
         services.AddHttpContextAccessor();
         services.AddMessaging(configuration);
 

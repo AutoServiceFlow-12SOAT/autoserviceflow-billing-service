@@ -278,6 +278,65 @@ dotnet test --filter "Category=Integration"
 | **Cobertura Total** | 91.2% ✅ |
 | **Testes** | 497 |
 
+## 💳 Integração Mercado Pago
+
+O Billing Service possui integração completa com o **Mercado Pago** para processamento de pagamentos:
+
+### Fluxo de Pagamento
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente
+    participant B as Billing Service
+    participant MP as Mercado Pago API
+    
+    C->>B: POST /api/budgets/{id}/approve
+    B->>B: Aprova orçamento
+    B->>B: Cria Payment interno
+    B->>MP: POST /v1/payments
+    MP-->>B: {id, status, qr_code, ticket_url}
+    B->>B: Salva ExternalId + PaymentUrl
+    B-->>C: Payment com link MP
+    
+    Note over MP,B: Cliente realiza pagamento
+    MP->>B: POST /api/webhooks/mercadopago
+    B->>B: Valida assinatura HMAC
+    B->>B: Atualiza status Payment
+    B->>B: Publica PaymentConfirmedEvent
+```
+
+### Modos de Operação
+
+| Modo | Quando | Comportamento |
+|------|--------|---------------|
+| **Simulado** | `AccessToken` vazio | Gera pagamentos fake para testes (atual) |
+| **Sandbox** | Token de teste | Integração real em ambiente de testes |
+| **Produção** | Token de produção | Pagamentos reais |
+
+> ⚠️ **Nota:** Atualmente o sistema está configurado em **modo simulado** para fins de demonstração do Tech Challenge. Para ambiente de produção, configure o `MercadoPago__AccessToken` com uma chave válida obtida no [painel do Mercado Pago](https://www.mercadopago.com.br/developers).
+
+### Métodos de Pagamento Suportados
+
+- **PIX** - QR Code instantâneo
+- **Cartão de Crédito** - Checkout Pro
+- **Cartão de Débito** - Checkout Pro
+- **Boleto Bancário** - Via BolBradesco
+
+### Resposta de Aprovação
+
+```json
+{
+  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "code": "PAY-2025-001",
+  "budgetId": "...",
+  "amount": 1500.00,
+  "status": "Pending",
+  "method": "Pix",
+  "externalId": "123456789",
+  "externalUrl": "https://www.mercadopago.com.br/checkout/v1/..."
+}
+```
+
 ## 🔧 Configuração
 
 ### Variáveis de Ambiente
@@ -287,7 +346,10 @@ dotnet test --filter "Category=Integration"
 | `MongoDB__ConnectionString` | String de conexão MongoDB |
 | `MongoDB__DatabaseName` | Nome do banco de dados |
 | `RabbitMQ__Host` | Host do RabbitMQ |
+| `MercadoPago__AccessToken` | Token de acesso da API Mercado Pago |
 | `MercadoPago__WebhookSecret` | Secret para validar webhooks |
+| `MercadoPago__WebhookUrl` | URL pública para receber webhooks |
+| `MercadoPago__Sandbox` | `true` para ambiente de testes |
 
 ## 🐳 Docker
 
