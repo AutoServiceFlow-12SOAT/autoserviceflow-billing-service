@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <!-- Qualidade de Código -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    
+    <!-- Warnings permitidos (nullable e outros comuns em desenvolvimento) -->
+    <NoWarn>$(NoWarn);CS8618;CS8604;CS8602;CS8603</NoWarn>
+    
+    <!-- Documentação -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>
+
