@@ -50,19 +50,34 @@ public class BddWebApplicationFactory : WebApplicationFactory<Program>
     {
         builder.UseEnvironment("Testing");
 
+        // Set environment variable for MongoDB to use test connection
+        Environment.SetEnvironmentVariable("MongoDB__ConnectionString", "mongodb://localhost:27017");
+        Environment.SetEnvironmentVariable("MongoDB__DatabaseName", "test_db");
+
         builder.ConfigureServices(services =>
         {
-            // Mock MongoDB
-            services.RemoveAll<IMongoClient>();
-            services.RemoveAll<IMongoDatabase>();
-            services.RemoveAll<MongoDbContext>();
+            // Remove real MongoDB registrations
+            var mongoDescriptor = services.FirstOrDefault(d => d.ServiceType == typeof(MongoDbContext));
+            if (mongoDescriptor != null)
+                services.Remove(mongoDescriptor);
 
+            // Mock MongoDB with in-memory collections
             var mockMongoClient = Substitute.For<IMongoClient>();
             var mockDatabase = Substitute.For<IMongoDatabase>();
+            
+            // Mock collections
+            var mockBudgetCollection = Substitute.For<IMongoCollection<object>>();
+            var mockPaymentCollection = Substitute.For<IMongoCollection<object>>();
+            
             mockMongoClient.GetDatabase(Arg.Any<string>(), Arg.Any<MongoDatabaseSettings>())
                 .Returns(mockDatabase);
+            
             services.AddSingleton(mockMongoClient);
             services.AddSingleton(mockDatabase);
+
+            // Create a mock MongoDbContext
+            var mockContext = Substitute.For<MongoDbContext>("mongodb://localhost:27017", "test_db");
+            services.AddSingleton(mockContext);
 
             // Mock MassTransit
             services.RemoveAll<IPublishEndpoint>();
