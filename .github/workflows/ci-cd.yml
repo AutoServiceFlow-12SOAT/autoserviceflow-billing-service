@@ -16,6 +16,12 @@ jobs:
     name: Build & Test
     runs-on: ubuntu-latest
     
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+    
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -122,8 +128,9 @@ jobs:
 
       - name: Prepare build context
         run: |
-          mkdir -p build-context
-          cp -r . build-context/autoserviceflow-billing-service
+          mkdir -p build-context/autoserviceflow-billing-service
+          # Copy all files except build-context itself
+          find . -maxdepth 1 ! -name 'build-context' ! -name '.' -exec cp -r {} build-context/autoserviceflow-billing-service/ \;
           mv build-context/autoserviceflow-billing-service/autoserviceflow-contracts build-context/
           
       - name: Build and push Docker image
