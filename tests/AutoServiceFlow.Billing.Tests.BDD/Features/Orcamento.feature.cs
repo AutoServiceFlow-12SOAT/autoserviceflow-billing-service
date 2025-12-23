@@ -17,22 +17,22 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
     
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "3.0.0.0")]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public partial class GerenciamentoDeOrcamentosFeature : object, global::Xunit.IClassFixture<GerenciamentoDeOrcamentosFeature.FixtureData>, global::Xunit.IAsyncLifetime
+    public partial class ValidacoesDeOrcamentosFeature : object, global::Xunit.IClassFixture<ValidacoesDeOrcamentosFeature.FixtureData>, global::Xunit.IAsyncLifetime
     {
         
         private global::Reqnroll.ITestRunner testRunner;
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Gerenciamento de Orçamentos", "  Como um administrador ou técnico\n  Eu quero gerenciar orçamentos\n  Para control" +
-                "ar os custos das ordens de serviço", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Validações de Orçamentos", "  Como um administrador ou técnico\n  Eu quero que as validações de orçamentos fun" +
+                "cionem corretamente\n  Para garantir dados consistentes", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
         private global::Xunit.Abstractions.ITestOutputHelper _testOutputHelper;
         
 #line 1 "Orcamento.feature"
 #line hidden
         
-        public GerenciamentoDeOrcamentosFeature(GerenciamentoDeOrcamentosFeature.FixtureData fixtureData, global::Xunit.Abstractions.ITestOutputHelper testOutputHelper)
+        public ValidacoesDeOrcamentosFeature(ValidacoesDeOrcamentosFeature.FixtureData fixtureData, global::Xunit.Abstractions.ITestOutputHelper testOutputHelper)
         {
             this._testOutputHelper = testOutputHelper;
         }
@@ -104,18 +104,9 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             await testRunner.CollectScenarioErrorsAsync();
         }
         
-        public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
-        {
-#line 7
-  #line hidden
-#line 8
-    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-        }
-        
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Orcamento.feature.ndjson", 8);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Orcamento.feature.ndjson", 4);
         }
         
         async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
@@ -143,18 +134,18 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             await this.TestTearDownAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Criar um novo orçamento")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Orçamentos")]
-        [global::Xunit.TraitAttribute("Description", "Criar um novo orçamento")]
-        public async global::System.Threading.Tasks.Task CriarUmNovoOrcamento()
+        [global::Xunit.SkippableFactAttribute(DisplayName="Usuário não autenticado não pode acessar orçamentos")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Orçamentos")]
+        [global::Xunit.TraitAttribute("Description", "Usuário não autenticado não pode acessar orçamentos")]
+        public async global::System.Threading.Tasks.Task UsuarioNaoAutenticadoNaoPodeAcessarOrcamentos()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "0";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Criar um novo orçamento", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Usuário não autenticado não pode acessar orçamentos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 10
+#line 7
   this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -164,37 +155,31 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             else
             {
                 await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
+#line 8
+    await testRunner.GivenAsync("que eu não estou autenticado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
 #line hidden
-#line 11
-    await testRunner.WhenAsync("eu crio um orçamento para a ordem \"ORD-001\" com valor total de 500.00", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
+#line 9
+    await testRunner.WhenAsync("eu tento listar todos os orçamentos", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
 #line hidden
-#line 12
-    await testRunner.ThenAsync("a resposta deve ter status code 201", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 13
-    await testRunner.AndAsync("o orçamento deve ser criado com status \"Pending\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-#line 14
-    await testRunner.AndAsync("um evento \"BudgetGenerated\" deve ser publicado", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
+#line 10
+    await testRunner.ThenAsync("a resposta deve ter status code 401", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Listar todos os orçamentos")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Orçamentos")]
-        [global::Xunit.TraitAttribute("Description", "Listar todos os orçamentos")]
-        public async global::System.Threading.Tasks.Task ListarTodosOsOrcamentos()
+        [global::Xunit.SkippableFactAttribute(DisplayName="Requisição de orçamento requer dados válidos")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Orçamentos")]
+        [global::Xunit.TraitAttribute("Description", "Requisição de orçamento requer dados válidos")]
+        public async global::System.Threading.Tasks.Task RequisicaoDeOrcamentoRequerDadosValidos()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "1";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Listar todos os orçamentos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Requisição de orçamento requer dados válidos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 16
+#line 12
   this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -204,183 +189,14 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             else
             {
                 await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
+#line 13
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
 #line hidden
-#line 17
-    await testRunner.GivenAsync("que existem orçamentos cadastrados", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line 14
+    await testRunner.WhenAsync("eu tento criar um orçamento sem informar a ordem", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
 #line hidden
-#line 18
-    await testRunner.WhenAsync("eu listo todos os orçamentos", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 19
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 20
-    await testRunner.AndAsync("a lista de orçamentos não deve estar vazia", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Buscar orçamento por ID")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Orçamentos")]
-        [global::Xunit.TraitAttribute("Description", "Buscar orçamento por ID")]
-        public async global::System.Threading.Tasks.Task BuscarOrcamentoPorID()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "2";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Buscar orçamento por ID", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 22
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 23
-    await testRunner.GivenAsync("que existe um orçamento cadastrado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 24
-    await testRunner.WhenAsync("eu busco o orçamento pelo seu ID", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 25
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 26
-    await testRunner.AndAsync("os dados do orçamento devem ser retornados", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Aprovar um orçamento")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Orçamentos")]
-        [global::Xunit.TraitAttribute("Description", "Aprovar um orçamento")]
-        public async global::System.Threading.Tasks.Task AprovarUmOrcamento()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "3";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Aprovar um orçamento", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 28
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 29
-    await testRunner.GivenAsync("que existe um orçamento com status \"Pending\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 30
-    await testRunner.WhenAsync("eu aprovo o orçamento", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 31
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 32
-    await testRunner.AndAsync("o orçamento deve ter status \"Approved\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Rejeitar um orçamento")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Orçamentos")]
-        [global::Xunit.TraitAttribute("Description", "Rejeitar um orçamento")]
-        public async global::System.Threading.Tasks.Task RejeitarUmOrcamento()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "4";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Rejeitar um orçamento", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 34
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 35
-    await testRunner.GivenAsync("que existe um orçamento com status \"Pending\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 36
-    await testRunner.WhenAsync("eu rejeito o orçamento", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 37
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 38
-    await testRunner.AndAsync("o orçamento deve ter status \"Rejected\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Cliente pode visualizar apenas seus orçamentos")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Orçamentos")]
-        [global::Xunit.TraitAttribute("Description", "Cliente pode visualizar apenas seus orçamentos")]
-        public async global::System.Threading.Tasks.Task ClientePodeVisualizarApenasSeusOrcamentos()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "5";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Cliente pode visualizar apenas seus orçamentos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 40
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 41
-    await testRunner.GivenAsync("que eu sou um cliente autenticado com CPF \"529.982.247-25\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 42
-    await testRunner.AndAsync("que existe um orçamento para minha ordem de serviço", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-#line 43
-    await testRunner.WhenAsync("eu listo meus orçamentos", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 44
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 45
-    await testRunner.AndAsync("todos os orçamentos retornados devem pertencer ao meu CPF", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
+#line 15
+    await testRunner.ThenAsync("a resposta deve ter status code 400", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -393,12 +209,12 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             
             async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
             {
-                await GerenciamentoDeOrcamentosFeature.FeatureSetupAsync();
+                await ValidacoesDeOrcamentosFeature.FeatureSetupAsync();
             }
             
             async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.DisposeAsync()
             {
-                await GerenciamentoDeOrcamentosFeature.FeatureTearDownAsync();
+                await ValidacoesDeOrcamentosFeature.FeatureTearDownAsync();
             }
         }
     }

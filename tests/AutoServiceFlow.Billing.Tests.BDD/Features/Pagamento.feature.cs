@@ -17,22 +17,22 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
     
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "3.0.0.0")]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public partial class ProcessamentoDePagamentosFeature : object, global::Xunit.IClassFixture<ProcessamentoDePagamentosFeature.FixtureData>, global::Xunit.IAsyncLifetime
+    public partial class ValidacoesDePagamentosFeature : object, global::Xunit.IClassFixture<ValidacoesDePagamentosFeature.FixtureData>, global::Xunit.IAsyncLifetime
     {
         
         private global::Reqnroll.ITestRunner testRunner;
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Processamento de Pagamentos", "  Como um sistema de faturamento\n  Eu quero processar pagamentos via Mercado Pago" +
-                "\n  Para garantir que as ordens sejam pagas antes da execução", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Validações de Pagamentos", "  Como um administrador ou técnico\n  Eu quero que as validações de pagamentos fun" +
+                "cionem corretamente\n  Para garantir dados consistentes", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
         private global::Xunit.Abstractions.ITestOutputHelper _testOutputHelper;
         
 #line 1 "Pagamento.feature"
 #line hidden
         
-        public ProcessamentoDePagamentosFeature(ProcessamentoDePagamentosFeature.FixtureData fixtureData, global::Xunit.Abstractions.ITestOutputHelper testOutputHelper)
+        public ValidacoesDePagamentosFeature(ValidacoesDePagamentosFeature.FixtureData fixtureData, global::Xunit.Abstractions.ITestOutputHelper testOutputHelper)
         {
             this._testOutputHelper = testOutputHelper;
         }
@@ -104,18 +104,9 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             await testRunner.CollectScenarioErrorsAsync();
         }
         
-        public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
-        {
-#line 7
-  #line hidden
-#line 8
-    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-        }
-        
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Pagamento.feature.ndjson", 8);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Pagamento.feature.ndjson", 3);
         }
         
         async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
@@ -143,247 +134,35 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             await this.TestTearDownAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Iniciar pagamento via Mercado Pago")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Processamento de Pagamentos")]
-        [global::Xunit.TraitAttribute("Description", "Iniciar pagamento via Mercado Pago")]
-        public async global::System.Threading.Tasks.Task IniciarPagamentoViaMercadoPago()
+        [global::Xunit.SkippableFactAttribute(DisplayName="Usuário não autenticado não pode acessar pagamentos")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Pagamentos")]
+        [global::Xunit.TraitAttribute("Description", "Usuário não autenticado não pode acessar pagamentos")]
+        public async global::System.Threading.Tasks.Task UsuarioNaoAutenticadoNaoPodeAcessarPagamentos()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "0";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Iniciar pagamento via Mercado Pago", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Usuário não autenticado não pode acessar pagamentos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
+#line 7
+  this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 8
+    await testRunner.GivenAsync("que eu não estou autenticado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line hidden
+#line 9
+    await testRunner.WhenAsync("eu tento listar todos os pagamentos", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
+#line hidden
 #line 10
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 11
-    await testRunner.GivenAsync("que existe um orçamento aprovado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 12
-    await testRunner.WhenAsync("eu inicio o pagamento via Mercado Pago", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 13
-    await testRunner.ThenAsync("a resposta deve ter status code 201", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 14
-    await testRunner.AndAsync("o pagamento deve ser criado com status \"Pending\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-#line 15
-    await testRunner.AndAsync("um QR Code para pagamento deve ser gerado", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Receber confirmação de pagamento via webhook")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Processamento de Pagamentos")]
-        [global::Xunit.TraitAttribute("Description", "Receber confirmação de pagamento via webhook")]
-        public async global::System.Threading.Tasks.Task ReceberConfirmacaoDePagamentoViaWebhook()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "1";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Receber confirmação de pagamento via webhook", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 17
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 18
-    await testRunner.GivenAsync("que existe um pagamento pendente", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 19
-    await testRunner.WhenAsync("o Mercado Pago envia uma notificação de pagamento aprovado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 20
-    await testRunner.ThenAsync("o pagamento deve ser atualizado para status \"Approved\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 21
-    await testRunner.AndAsync("um evento \"PaymentApproved\" deve ser publicado", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Listar pagamentos de um orçamento")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Processamento de Pagamentos")]
-        [global::Xunit.TraitAttribute("Description", "Listar pagamentos de um orçamento")]
-        public async global::System.Threading.Tasks.Task ListarPagamentosDeUmOrcamento()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "2";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Listar pagamentos de um orçamento", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 23
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 24
-    await testRunner.GivenAsync("que existe um orçamento com pagamentos", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 25
-    await testRunner.WhenAsync("eu listo os pagamentos do orçamento", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 26
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 27
-    await testRunner.AndAsync("a lista de pagamentos não deve estar vazia", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Buscar pagamento por ID")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Processamento de Pagamentos")]
-        [global::Xunit.TraitAttribute("Description", "Buscar pagamento por ID")]
-        public async global::System.Threading.Tasks.Task BuscarPagamentoPorID()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "3";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Buscar pagamento por ID", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 29
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 30
-    await testRunner.GivenAsync("que existe um pagamento cadastrado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 31
-    await testRunner.WhenAsync("eu busco o pagamento pelo seu ID", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 32
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 33
-    await testRunner.AndAsync("os dados do pagamento devem ser retornados", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Webhook com idempotência")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Processamento de Pagamentos")]
-        [global::Xunit.TraitAttribute("Description", "Webhook com idempotência")]
-        public async global::System.Threading.Tasks.Task WebhookComIdempotencia()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "4";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Webhook com idempotência", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 35
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 36
-    await testRunner.GivenAsync("que existe um pagamento pendente", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 37
-    await testRunner.AndAsync("que o webhook já foi processado com o mesmo Idempotency-Key", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-#line 38
-    await testRunner.WhenAsync("o Mercado Pago envia a mesma notificação novamente", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 39
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 40
-    await testRunner.AndAsync("o pagamento não deve ser processado novamente", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Pagamento recusado via webhook")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Processamento de Pagamentos")]
-        [global::Xunit.TraitAttribute("Description", "Pagamento recusado via webhook")]
-        public async global::System.Threading.Tasks.Task PagamentoRecusadoViaWebhook()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "5";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Pagamento recusado via webhook", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 42
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 43
-    await testRunner.GivenAsync("que existe um pagamento pendente", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 44
-    await testRunner.WhenAsync("o Mercado Pago envia uma notificação de pagamento recusado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 45
-    await testRunner.ThenAsync("o pagamento deve ser atualizado para status \"Rejected\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 46
-    await testRunner.AndAsync("um evento \"PaymentRejected\" deve ser publicado", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
+    await testRunner.ThenAsync("a resposta deve ter status code 401", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -396,12 +175,12 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             
             async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
             {
-                await ProcessamentoDePagamentosFeature.FeatureSetupAsync();
+                await ValidacoesDePagamentosFeature.FeatureSetupAsync();
             }
             
             async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.DisposeAsync()
             {
-                await ProcessamentoDePagamentosFeature.FeatureTearDownAsync();
+                await ValidacoesDePagamentosFeature.FeatureTearDownAsync();
             }
         }
     }
