@@ -25,7 +25,7 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
         private static string[] featureTags = ((string[])(null));
         
         private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Validações de Orçamentos", "  Como um administrador ou técnico\n  Eu quero que as validações de orçamentos fun" +
-                "cionem corretamente\n  Para garantir dados consistentes", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+                "cionem corretamente\n  Para garantir dados consistentes e segurança", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
         private global::Xunit.Abstractions.ITestOutputHelper _testOutputHelper;
         
@@ -106,7 +106,7 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Orcamento.feature.ndjson", 4);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Orcamento.feature.ndjson", 8);
         }
         
         async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
@@ -168,15 +168,15 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Requisição de orçamento requer dados válidos")]
+        [global::Xunit.SkippableFactAttribute(DisplayName="Cliente não pode listar todos os orçamentos")]
         [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Orçamentos")]
-        [global::Xunit.TraitAttribute("Description", "Requisição de orçamento requer dados válidos")]
-        public async global::System.Threading.Tasks.Task RequisicaoDeOrcamentoRequerDadosValidos()
+        [global::Xunit.TraitAttribute("Description", "Cliente não pode listar todos os orçamentos")]
+        public async global::System.Threading.Tasks.Task ClienteNaoPodeListarTodosOsOrcamentos()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "1";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Requisição de orçamento requer dados válidos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Cliente não pode listar todos os orçamentos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
 #line 12
@@ -190,13 +190,149 @@ namespace AutoServiceFlow.Billing.Tests.BDD.Features
             {
                 await this.ScenarioStartAsync();
 #line 13
-    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Client\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
 #line hidden
 #line 14
-    await testRunner.WhenAsync("eu tento criar um orçamento sem informar a ordem", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
+    await testRunner.WhenAsync("eu listo os orçamentos com paginação", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
 #line hidden
 #line 15
+    await testRunner.ThenAsync("a resposta deve ter status code 403", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.SkippableFactAttribute(DisplayName="Requisição de orçamento requer dados válidos")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Orçamentos")]
+        [global::Xunit.TraitAttribute("Description", "Requisição de orçamento requer dados válidos")]
+        public async global::System.Threading.Tasks.Task RequisicaoDeOrcamentoRequerDadosValidos()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "2";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Requisição de orçamento requer dados válidos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 17
+  this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 18
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line hidden
+#line 19
+    await testRunner.WhenAsync("eu tento criar um orçamento sem informar a ordem", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
+#line hidden
+#line 20
     await testRunner.ThenAsync("a resposta deve ter status code 400", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.SkippableFactAttribute(DisplayName="Admin pode acessar endpoint de orçamentos")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Orçamentos")]
+        [global::Xunit.TraitAttribute("Description", "Admin pode acessar endpoint de orçamentos")]
+        public async global::System.Threading.Tasks.Task AdminPodeAcessarEndpointDeOrcamentos()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "3";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Admin pode acessar endpoint de orçamentos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 22
+  this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 23
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line hidden
+#line 24
+    await testRunner.WhenAsync("eu listo os orçamentos com paginação", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
+#line hidden
+#line 25
+    await testRunner.ThenAsync("a resposta deve indicar acesso autorizado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.SkippableFactAttribute(DisplayName="Técnico pode acessar endpoint de orçamentos")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Orçamentos")]
+        [global::Xunit.TraitAttribute("Description", "Técnico pode acessar endpoint de orçamentos")]
+        public async global::System.Threading.Tasks.Task TecnicoPodeAcessarEndpointDeOrcamentos()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "4";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Técnico pode acessar endpoint de orçamentos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 27
+  this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 28
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Technician\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line hidden
+#line 29
+    await testRunner.WhenAsync("eu listo os orçamentos com paginação", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
+#line hidden
+#line 30
+    await testRunner.ThenAsync("a resposta deve indicar acesso autorizado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.SkippableFactAttribute(DisplayName="Cliente não pode criar orçamentos")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Orçamentos")]
+        [global::Xunit.TraitAttribute("Description", "Cliente não pode criar orçamentos")]
+        public async global::System.Threading.Tasks.Task ClienteNaoPodeCriarOrcamentos()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "5";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Cliente não pode criar orçamentos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 32
+  this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 33
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Client\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line hidden
+#line 34
+    await testRunner.WhenAsync("eu tento criar um orçamento sem informar a ordem", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
+#line hidden
+#line 35
+    await testRunner.ThenAsync("a resposta deve ter status code 403", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

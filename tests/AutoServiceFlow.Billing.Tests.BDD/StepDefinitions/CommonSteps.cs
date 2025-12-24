@@ -18,6 +18,7 @@ public class CommonSteps
     [Given(@"que eu sou um usuário autenticado com role ""(.*)""")]
     public void DadoQueEuSouUmUsuarioAutenticadoComRole(string role)
     {
+        BddTestAuthHandler.Reset();
         BddTestAuthHandler.IsAuthenticated = true;
         BddTestAuthHandler.CurrentRole = role;
         BddTestAuthHandler.CurrentCpf = null;
@@ -26,6 +27,7 @@ public class CommonSteps
     [Given(@"que eu sou um cliente autenticado com CPF ""(.*)""")]
     public void DadoQueEuSouUmClienteAutenticadoComCpf(string cpf)
     {
+        BddTestAuthHandler.Reset();
         BddTestAuthHandler.IsAuthenticated = true;
         BddTestAuthHandler.CurrentRole = "Client";
         BddTestAuthHandler.CurrentCpf = cpf.Replace(".", "").Replace("-", "");
@@ -34,6 +36,7 @@ public class CommonSteps
     [Given(@"que eu não estou autenticado")]
     public void DadoQueEuNaoEstouAutenticado()
     {
+        BddTestAuthHandler.Reset();
         BddTestAuthHandler.IsAuthenticated = false;
         BddTestAuthHandler.CurrentRole = null;
     }
@@ -43,6 +46,15 @@ public class CommonSteps
     {
         var response = _scenarioContext.Get<HttpResponseMessage>("Response");
         ((int)response.StatusCode).Should().Be(statusCode);
+    }
+
+    [Then(@"a resposta deve indicar acesso autorizado")]
+    public void EntaoARespostaDeveIndicarAcessoAutorizado()
+    {
+        var response = _scenarioContext.Get<HttpResponseMessage>("Response");
+        var statusCode = (int)response.StatusCode;
+        statusCode.Should().NotBe(401, "usuário deveria estar autenticado");
+        statusCode.Should().NotBe(403, "usuário deveria ter permissão");
     }
 
     protected HttpClient GetClient()

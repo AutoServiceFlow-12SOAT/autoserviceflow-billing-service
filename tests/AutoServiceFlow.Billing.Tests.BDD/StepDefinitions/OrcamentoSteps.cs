@@ -1,5 +1,4 @@
 using AutoServiceFlow.Billing.Tests.BDD.Hooks;
-using FluentAssertions;
 using Reqnroll;
 using System.Net.Http.Json;
 
@@ -17,13 +16,22 @@ public class OrcamentoSteps
 
     private HttpClient GetClient() => _scenarioContext.Get<HttpClient>("HttpClient");
 
+    [When(@"eu listo os orçamentos com paginação")]
+    public async Task QuandoEuListoOsOrcamentosComPaginacao()
+    {
+        var client = GetClient();
+        var response = await client.GetAsync("/api/budgets/?page=1&pageSize=10");
+        _scenarioContext["Response"] = response;
+    }
+
     [When(@"eu tento listar todos os orçamentos")]
     public async Task QuandoEuTentoListarTodosOsOrcamentos()
     {
         var client = GetClient();
-        var response = await client.GetAsync("/api/budgets");
+        var response = await client.GetAsync("/api/budgets?page=1&pageSize=10");
         _scenarioContext["Response"] = response;
     }
+
 
     [When(@"eu tento criar um orçamento sem informar a ordem")]
     public async Task QuandoEuTentoCriarUmOrcamentoSemInformarAOrdem()
@@ -33,4 +41,5 @@ public class OrcamentoSteps
         var response = await client.PostAsJsonAsync("/api/budgets", request);
         _scenarioContext["Response"] = response;
     }
+
 }

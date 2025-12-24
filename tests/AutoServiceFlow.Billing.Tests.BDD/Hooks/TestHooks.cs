@@ -43,6 +43,11 @@ public class TestHooks
     [BeforeScenario]
     public void BeforeScenario(ScenarioContext scenarioContext)
     {
+        BddTestAuthHandler.IsAuthenticated = true;
+        BddTestAuthHandler.CurrentRole = "Admin";
+        BddTestAuthHandler.CurrentCpf = null;
+        BddTestAuthHandler.CurrentUserId = "test-user-id";
+        
         scenarioContext["HttpClient"] = _client!;
         scenarioContext["Factory"] = _factory!;
     }
@@ -73,6 +78,7 @@ public class BddWebApplicationFactory : WebApplicationFactory<Program>
                 .Returns(mockDatabase);
             services.AddSingleton(mockMongoClient);
             services.AddSingleton(mockDatabase);
+            
 
             // Mock MassTransit
             services.RemoveAll<IPublishEndpoint>();
@@ -124,6 +130,14 @@ public class BddTestAuthHandler : AuthenticationHandler<AuthenticationSchemeOpti
     public static string? CurrentUserId { get; set; } = "test-user-id";
     public static string? CurrentCpf { get; set; }
     public static bool IsAuthenticated { get; set; } = true;
+
+    public static void Reset()
+    {
+        IsAuthenticated = true;
+        CurrentRole = "Admin";
+        CurrentUserId = "test-user-id";
+        CurrentCpf = null;
+    }
 
     public BddTestAuthHandler(
         IOptionsMonitor<AuthenticationSchemeOptions> options,
