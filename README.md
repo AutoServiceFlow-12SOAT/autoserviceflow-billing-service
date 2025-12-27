@@ -1,7 +1,13 @@
-# 💳 AutoServiceFlow - Billing Service
+# AutoServiceFlow - Billing Service
 
 > **Microsserviço de Faturamento e Pagamentos**  
 > Tech Challenge FIAP - Fase 4 | Pós-Tech Software Architecture
+
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-billing-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-billing-service)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-billing-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-billing-service)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-billing-service&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-billing-service)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-billing-service&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-billing-service)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-billing-service&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-billing-service)
 
 ## 📋 Descrição
 
