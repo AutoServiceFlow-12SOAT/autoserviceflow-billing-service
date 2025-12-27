@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.ProcessWebhook;
 using AutoServiceFlow.Billing.Domain.Entities.PaymentEntities;
 using AutoServiceFlow.Billing.Domain.Enums;
@@ -39,10 +39,10 @@ public class ProcessWebhookHandlerTests
             Guid.NewGuid(), "Fernando", 100m, PaymentMethod.Pix, DateTime.UtcNow);
         payment.SetExternalPaymentInfo("external_123", "http://payment.url");
 
-        var payload = new WebhookPayloadDTO(
+        var payload = new WebhookPayloadDto(
             "payment.approved",
             "payment",
-            new WebhookDataDTO("external_123", "approved"));
+            new WebhookDataDto("external_123", "approved"));
 
         _paymentRepository.GetByExternalIdAsync("external_123", Arg.Any<CancellationToken>())
             .Returns(payment);
@@ -63,10 +63,10 @@ public class ProcessWebhookHandlerTests
             Guid.NewGuid(), "Fernando", 100m, PaymentMethod.Pix, DateTime.UtcNow);
         payment.SetExternalPaymentInfo("external_456", "http://payment.url");
 
-        var payload = new WebhookPayloadDTO(
+        var payload = new WebhookPayloadDto(
             "payment.rejected",
             "payment",
-            new WebhookDataDTO("external_456", "rejected"));
+            new WebhookDataDto("external_456", "rejected"));
 
         _paymentRepository.GetByExternalIdAsync("external_456", Arg.Any<CancellationToken>())
             .Returns(payment);
@@ -81,10 +81,10 @@ public class ProcessWebhookHandlerTests
     [Fact]
     public async Task Handle_PaymentNotFound_ShouldReturnFailure()
     {
-        var payload = new WebhookPayloadDTO(
+        var payload = new WebhookPayloadDto(
             "payment.approved",
             "payment",
-            new WebhookDataDTO("unknown_id", "approved"));
+            new WebhookDataDto("unknown_id", "approved"));
 
         _paymentRepository.GetByExternalIdAsync("unknown_id", Arg.Any<CancellationToken>())
             .Returns((Payment?)null);
@@ -100,10 +100,10 @@ public class ProcessWebhookHandlerTests
     [Fact]
     public async Task Handle_NonPaymentType_ShouldReturnSuccess()
     {
-        var payload = new WebhookPayloadDTO(
+        var payload = new WebhookPayloadDto(
             "subscription.created",
             "subscription",
-            new WebhookDataDTO("sub_123", null));
+            new WebhookDataDto("sub_123", null));
 
         var result = await _handler.Handle(
             new ProcessWebhookCommand(payload),

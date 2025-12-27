@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+namespace AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 
-public sealed record BudgetRequestDTO(
+public sealed record BudgetRequestDto(
     Guid OrderId,
     string OrderCode,
     Guid ClientId,

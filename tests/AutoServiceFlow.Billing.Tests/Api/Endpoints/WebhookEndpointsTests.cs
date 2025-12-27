@@ -1,6 +1,6 @@
 using AutoServiceFlow.Billing.Api.Endpoints.Webhooks;
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.Services;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.ProcessWebhook;
 using FluentAssertions;
@@ -39,10 +39,10 @@ public class WebhookEndpointsTests
     [Fact]
     public async Task ProcessWebhook_WhenValidSignature_ShouldProcess()
     {
-        var payload = new WebhookPayloadDTO(
+        var payload = new WebhookPayloadDto(
             "payment.created",
             "payment",
-            new WebhookDataDTO("12345", "approved")
+            new WebhookDataDto("12345", "approved")
         );
 
         _signatureValidator
@@ -60,10 +60,10 @@ public class WebhookEndpointsTests
     [Fact]
     public async Task ProcessWebhook_WhenProcessingFails_ShouldReturnError()
     {
-        var payload = new WebhookPayloadDTO(
+        var payload = new WebhookPayloadDto(
             "payment.created",
             "payment",
-            new WebhookDataDTO("12345", "approved")
+            new WebhookDataDto("12345", "approved")
         );
 
         _sender.Send(Arg.Any<ProcessWebhookCommand>(), Arg.Any<CancellationToken>())
@@ -106,10 +106,10 @@ public class WebhookEndpointsTests
 
         foreach (var action in actions)
         {
-            var payload = new WebhookPayloadDTO(
+            var payload = new WebhookPayloadDto(
                 action,
                 "payment",
-                new WebhookDataDTO("12345", "approved")
+                new WebhookDataDto("12345", "approved")
             );
 
             _sender.Send(Arg.Any<ProcessWebhookCommand>(), Arg.Any<CancellationToken>())
@@ -124,7 +124,7 @@ public class WebhookEndpointsTests
     [Fact]
     public async Task ProcessWebhook_WithNullData_ShouldHandleGracefully()
     {
-        var payload = new WebhookPayloadDTO(
+        var payload = new WebhookPayloadDto(
             "payment.created",
             "payment",
             null!

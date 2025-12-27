@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.ProcessWebhook;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Validators;
 using FluentAssertions;
@@ -13,8 +13,8 @@ public class ProcessWebhookValidatorTests
     [Fact]
     public void Validate_WithValidData_ShouldNotHaveErrors()
     {
-        var data = new WebhookDataDTO("payment-123", "approved");
-        var payload = new WebhookPayloadDTO("payment.updated", "payment", data);
+        var data = new WebhookDataDto("payment-123", "approved");
+        var payload = new WebhookPayloadDto("payment.updated", "payment", data);
         var command = new ProcessWebhookCommand(payload);
 
         var result = _validator.TestValidate(command);
@@ -35,8 +35,8 @@ public class ProcessWebhookValidatorTests
     [Fact]
     public void Validate_WithEmptyAction_ShouldHaveError()
     {
-        var data = new WebhookDataDTO("payment-123", "approved");
-        var payload = new WebhookPayloadDTO("", "payment", data);
+        var data = new WebhookDataDto("payment-123", "approved");
+        var payload = new WebhookPayloadDto("", "payment", data);
         var command = new ProcessWebhookCommand(payload);
 
         var result = _validator.TestValidate(command);
@@ -48,8 +48,8 @@ public class ProcessWebhookValidatorTests
     [Fact]
     public void Validate_WithEmptyType_ShouldHaveError()
     {
-        var data = new WebhookDataDTO("payment-123", "approved");
-        var payload = new WebhookPayloadDTO("payment.updated", "", data);
+        var data = new WebhookDataDto("payment-123", "approved");
+        var payload = new WebhookPayloadDto("payment.updated", "", data);
         var command = new ProcessWebhookCommand(payload);
 
         var result = _validator.TestValidate(command);
@@ -61,7 +61,7 @@ public class ProcessWebhookValidatorTests
     [Fact]
     public void Validate_WithNullData_ShouldHaveError()
     {
-        var payload = new WebhookPayloadDTO("payment.updated", "payment", null!);
+        var payload = new WebhookPayloadDto("payment.updated", "payment", null!);
         var command = new ProcessWebhookCommand(payload);
 
         var result = _validator.TestValidate(command);
@@ -73,8 +73,8 @@ public class ProcessWebhookValidatorTests
     [Fact]
     public void Validate_WithEmptyDataId_ShouldHaveError()
     {
-        var data = new WebhookDataDTO("", "approved");
-        var payload = new WebhookPayloadDTO("payment.updated", "payment", data);
+        var data = new WebhookDataDto("", "approved");
+        var payload = new WebhookPayloadDto("payment.updated", "payment", data);
         var command = new ProcessWebhookCommand(payload);
 
         var result = _validator.TestValidate(command);
@@ -86,8 +86,8 @@ public class ProcessWebhookValidatorTests
     [Fact]
     public void Validate_WithNullStatus_ShouldNotHaveError()
     {
-        var data = new WebhookDataDTO("payment-123", null);
-        var payload = new WebhookPayloadDTO("payment.updated", "payment", data);
+        var data = new WebhookDataDto("payment-123", null);
+        var payload = new WebhookPayloadDto("payment.updated", "payment", data);
         var command = new ProcessWebhookCommand(payload);
 
         var result = _validator.TestValidate(command);

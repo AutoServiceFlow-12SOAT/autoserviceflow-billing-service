@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.Create;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Validators;
 using FluentValidation.TestHelper;
@@ -12,7 +12,7 @@ public class CreatePaymentValidatorTests
     [Fact]
     public void Validate_WithValidData_ShouldNotHaveErrors()
     {
-        var request = new PaymentRequestDTO(Guid.NewGuid(), "CreditCard");
+        var request = new PaymentRequestDto(Guid.NewGuid(), "CreditCard");
         var command = new CreatePaymentCommand(request);
 
         var result = _validator.TestValidate(command);
@@ -23,7 +23,7 @@ public class CreatePaymentValidatorTests
     [Fact]
     public void Validate_WithEmptyBudgetId_ShouldHaveError()
     {
-        var request = new PaymentRequestDTO(Guid.Empty, "CreditCard");
+        var request = new PaymentRequestDto(Guid.Empty, "CreditCard");
         var command = new CreatePaymentCommand(request);
 
         var result = _validator.TestValidate(command);
@@ -35,7 +35,7 @@ public class CreatePaymentValidatorTests
     [Fact]
     public void Validate_WithEmptyPaymentMethod_ShouldHaveError()
     {
-        var request = new PaymentRequestDTO(Guid.NewGuid(), "");
+        var request = new PaymentRequestDto(Guid.NewGuid(), "");
         var command = new CreatePaymentCommand(request);
 
         var result = _validator.TestValidate(command);
@@ -50,7 +50,7 @@ public class CreatePaymentValidatorTests
     [InlineData("Bitcoin")]
     public void Validate_WithInvalidPaymentMethod_ShouldHaveError(string paymentMethod)
     {
-        var request = new PaymentRequestDTO(Guid.NewGuid(), paymentMethod);
+        var request = new PaymentRequestDto(Guid.NewGuid(), paymentMethod);
         var command = new CreatePaymentCommand(request);
 
         var result = _validator.TestValidate(command);
@@ -70,7 +70,7 @@ public class CreatePaymentValidatorTests
     [InlineData("bankslip")]
     public void Validate_WithValidPaymentMethod_ShouldNotHaveError(string paymentMethod)
     {
-        var request = new PaymentRequestDTO(Guid.NewGuid(), paymentMethod);
+        var request = new PaymentRequestDto(Guid.NewGuid(), paymentMethod);
         var command = new CreatePaymentCommand(request);
 
         var result = _validator.TestValidate(command);

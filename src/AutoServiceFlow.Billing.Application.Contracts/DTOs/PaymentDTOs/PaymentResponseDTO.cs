@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+namespace AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 
-public sealed record PaymentResponseDTO(
+public sealed record PaymentResponseDto(
     Guid Id,
     string Code,
     Guid BudgetId,

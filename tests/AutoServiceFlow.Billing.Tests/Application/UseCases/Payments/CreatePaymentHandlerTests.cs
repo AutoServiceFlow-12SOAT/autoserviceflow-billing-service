@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.Create;
 using AutoServiceFlow.Billing.Domain.Entities.BudgetEntities;
 using AutoServiceFlow.Billing.Domain.Entities.PaymentEntities;
@@ -35,7 +35,7 @@ public class CreatePaymentHandlerTests
     public async Task Handle_ApprovedBudget_ShouldCreatePayment()
     {
         var budget = CreateApprovedBudget();
-        var request = new PaymentRequestDTO(budget.Id, "Pix");
+        var request = new PaymentRequestDto(budget.Id, "Pix");
 
         _budgetRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(budget);
         _paymentRepository.GetByBudgetIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns((Payment?)null);
@@ -50,7 +50,7 @@ public class CreatePaymentHandlerTests
     [Fact]
     public async Task Handle_BudgetNotFound_ShouldThrowException()
     {
-        var request = new PaymentRequestDTO(Guid.NewGuid(), "Pix");
+        var request = new PaymentRequestDto(Guid.NewGuid(), "Pix");
         _budgetRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns((Budget?)null);
 
         var act = async () => await _handler.Handle(new CreatePaymentCommand(request), CancellationToken.None);
@@ -62,7 +62,7 @@ public class CreatePaymentHandlerTests
     public async Task Handle_BudgetNotApproved_ShouldThrowException()
     {
         var budget = CreatePendingBudget();
-        var request = new PaymentRequestDTO(budget.Id, "Pix");
+        var request = new PaymentRequestDto(budget.Id, "Pix");
         _budgetRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(budget);
 
         var act = async () => await _handler.Handle(new CreatePaymentCommand(request), CancellationToken.None);
@@ -76,7 +76,7 @@ public class CreatePaymentHandlerTests
         var budget = CreateApprovedBudget();
         var existingPayment = Payment.Create(budget.Id, "ORC-001", Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "João", 100, AutoServiceFlow.Billing.Domain.Enums.PaymentMethod.Pix, DateTime.UtcNow);
-        var request = new PaymentRequestDTO(budget.Id, "Pix");
+        var request = new PaymentRequestDto(budget.Id, "Pix");
 
         _budgetRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(budget);
         _paymentRepository.GetByBudgetIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(existingPayment);

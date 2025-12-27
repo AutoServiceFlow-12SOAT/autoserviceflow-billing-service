@@ -1,5 +1,5 @@
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 using AutoServiceFlow.Billing.Domain.Entities.BudgetEntities;
 using AutoServiceFlow.Billing.Domain.Interfaces;
 using AutoServiceFlow.Billing.Domain.Interfaces.BudgetInterfaces;
@@ -7,7 +7,7 @@ using MediatR;
 
 namespace AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.AddItem;
 
-public sealed class AddBudgetItemHandler : IRequestHandler<AddBudgetItemCommand, Result<BudgetResponseDTO>>
+public sealed class AddBudgetItemHandler : IRequestHandler<AddBudgetItemCommand, Result<BudgetResponseDto>>
 {
     private readonly IBudgetRepository _budgetRepository;
     private readonly IUnitOfWork _unitOfWork;
@@ -18,7 +18,7 @@ public sealed class AddBudgetItemHandler : IRequestHandler<AddBudgetItemCommand,
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<BudgetResponseDTO>> Handle(AddBudgetItemCommand command, CancellationToken ct)
+    public async Task<Result<BudgetResponseDto>> Handle(AddBudgetItemCommand command, CancellationToken ct)
     {
         var budget = await _budgetRepository.GetByIdAsync(command.BudgetId, ct)
             ?? throw new KeyNotFoundException("Orçamento não encontrado.");
@@ -41,7 +41,7 @@ public sealed class AddBudgetItemHandler : IRequestHandler<AddBudgetItemCommand,
         return Result.Success(MapToResponse(budget));
     }
 
-    private static BudgetResponseDTO MapToResponse(Budget budget) => new(
+    private static BudgetResponseDto MapToResponse(Budget budget) => new(
         budget.Id,
         budget.Code.Value,
         budget.OrderId,
@@ -58,7 +58,7 @@ public sealed class AddBudgetItemHandler : IRequestHandler<AddBudgetItemCommand,
         budget.ApprovedAt,
         budget.RejectedAt,
         budget.ExpiresAt,
-        budget.Items.Select(i => new BudgetItemDTO(
+        budget.Items.Select(i => new BudgetItemDto(
             i.Id,
             i.Type,
             i.Name,

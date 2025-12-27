@@ -1,4 +1,4 @@
-namespace AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+namespace AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 
-public sealed record ApproveBudgetDTO(string PaymentMethod);
+public sealed record ApproveBudgetDto(string PaymentMethod);
 

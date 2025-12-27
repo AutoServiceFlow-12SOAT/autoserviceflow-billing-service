@@ -1,5 +1,5 @@
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Domain.Entities.PaymentEntities;
 using AutoServiceFlow.Billing.Domain.Enums;
 using AutoServiceFlow.Billing.Domain.Interfaces;
@@ -9,7 +9,7 @@ using MediatR;
 
 namespace AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.Create;
 
-public sealed class CreatePaymentHandler : IRequestHandler<CreatePaymentCommand, Result<PaymentResponseDTO>>
+public sealed class CreatePaymentHandler : IRequestHandler<CreatePaymentCommand, Result<PaymentResponseDto>>
 {
     private readonly IBudgetRepository _budgetRepository;
     private readonly IPaymentRepository _paymentRepository;
@@ -25,7 +25,7 @@ public sealed class CreatePaymentHandler : IRequestHandler<CreatePaymentCommand,
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<PaymentResponseDTO>> Handle(CreatePaymentCommand command, CancellationToken ct)
+    public async Task<Result<PaymentResponseDto>> Handle(CreatePaymentCommand command, CancellationToken ct)
     {
         var request = command.Request;
 
@@ -60,7 +60,7 @@ public sealed class CreatePaymentHandler : IRequestHandler<CreatePaymentCommand,
         return Result.Success(MapToResponse(payment));
     }
 
-    private static PaymentResponseDTO MapToResponse(Payment payment) => new(
+    private static PaymentResponseDto MapToResponse(Payment payment) => new(
         payment.Id,
         payment.Code.Value,
         payment.BudgetId,

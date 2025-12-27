@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+namespace AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 
-public sealed record BudgetResponseDTO(
+public sealed record BudgetResponseDto(
     Guid Id,
     string Code,
     Guid OrderId,
@@ -17,5 +17,5 @@ public sealed record BudgetResponseDTO(
     DateTime? ApprovedAt,
     DateTime? RejectedAt,
     DateTime ExpiresAt,
-    IEnumerable<BudgetItemDTO> Items);
+    IEnumerable<BudgetItemDto> Items);
 

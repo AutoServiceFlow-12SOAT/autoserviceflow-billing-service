@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+namespace AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 
-public sealed record PaymentListItemDTO(
+public sealed record PaymentListItemDto(
     Guid Id,
     string Code,
     string OrderCode,

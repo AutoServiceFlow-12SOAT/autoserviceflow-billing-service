@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.Create;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.GetById;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.GetByOrderId;
@@ -22,7 +22,7 @@ public static class PaymentEndpoints
             return Results.Ok(result);
         })
         .WithName("ListPayments")
-        .Produces<PaymentListResponseDTO>()
+        .Produces<PaymentListResponseDto>()
         .RequireAuthorization("TechnicianOrAdmin");
 
         group.MapGet("/{id:guid}", async (Guid id, ISender sender) =>
@@ -31,7 +31,7 @@ public static class PaymentEndpoints
             return Results.Ok(result);
         })
         .WithName("GetPaymentById")
-        .Produces<PaymentResponseDTO>()
+        .Produces<PaymentResponseDto>()
         .RequireAuthorization("Authenticated");
 
         group.MapGet("/order/{orderId:guid}", async (Guid orderId, int page, int pageSize, ISender sender) =>
@@ -40,10 +40,10 @@ public static class PaymentEndpoints
             return Results.Ok(result);
         })
         .WithName("GetPaymentsByOrderId")
-        .Produces<PaymentListResponseDTO>()
+        .Produces<PaymentListResponseDto>()
         .RequireAuthorization("Authenticated");
 
-        group.MapPost("/", async (PaymentRequestDTO request, ISender sender) =>
+        group.MapPost("/", async (PaymentRequestDto request, ISender sender) =>
         {
             var result = await sender.Send(new CreatePaymentCommand(request));
             return result.IsSuccess
@@ -51,7 +51,7 @@ public static class PaymentEndpoints
                 : Results.BadRequest(new { error = result.Error });
         })
         .WithName("CreatePayment")
-        .Produces<PaymentResponseDTO>(StatusCodes.Status201Created)
+        .Produces<PaymentResponseDto>(StatusCodes.Status201Created)
         .RequireAuthorization("TechnicianOrAdmin");
     }
 }

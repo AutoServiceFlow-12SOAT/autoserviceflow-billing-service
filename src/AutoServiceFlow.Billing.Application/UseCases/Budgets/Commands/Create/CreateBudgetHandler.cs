@@ -1,6 +1,6 @@
 using System.Text.Json;
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 using AutoServiceFlow.Billing.Application.Services;
 using AutoServiceFlow.Billing.Domain.Entities.AuditEntities;
 using AutoServiceFlow.Billing.Domain.Entities.BudgetEntities;
@@ -10,7 +10,7 @@ using MediatR;
 
 namespace AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Create;
 
-public sealed class CreateBudgetHandler : IRequestHandler<CreateBudgetCommand, Result<BudgetResponseDTO>>
+public sealed class CreateBudgetHandler : IRequestHandler<CreateBudgetCommand, Result<BudgetResponseDto>>
 {
     private readonly IBudgetRepository _budgetRepository;
     private readonly IUnitOfWork _unitOfWork;
@@ -26,7 +26,7 @@ public sealed class CreateBudgetHandler : IRequestHandler<CreateBudgetCommand, R
         _auditService = auditService;
     }
 
-    public async Task<Result<BudgetResponseDTO>> Handle(CreateBudgetCommand command, CancellationToken ct)
+    public async Task<Result<BudgetResponseDto>> Handle(CreateBudgetCommand command, CancellationToken ct)
     {
         var request = command.Request;
 
@@ -66,7 +66,7 @@ public sealed class CreateBudgetHandler : IRequestHandler<CreateBudgetCommand, R
         return Result.Success(MapToResponse(budget));
     }
 
-    private static BudgetResponseDTO MapToResponse(Budget budget) => new(
+    private static BudgetResponseDto MapToResponse(Budget budget) => new(
         budget.Id,
         budget.Code.Value,
         budget.OrderId,
@@ -83,7 +83,7 @@ public sealed class CreateBudgetHandler : IRequestHandler<CreateBudgetCommand, R
         budget.ApprovedAt,
         budget.RejectedAt,
         budget.ExpiresAt,
-        budget.Items.Select(i => new BudgetItemDTO(
+        budget.Items.Select(i => new BudgetItemDto(
             i.Id,
             i.Type,
             i.Name,

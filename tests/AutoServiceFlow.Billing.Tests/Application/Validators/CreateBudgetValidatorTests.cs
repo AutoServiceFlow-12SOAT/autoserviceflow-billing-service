@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Create;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Validators;
 using FluentValidation.TestHelper;
@@ -11,7 +11,7 @@ public class CreateBudgetValidatorTests
 
     private CreateBudgetCommand CreateValidCommand()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.NewGuid(),
@@ -36,7 +36,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithEmptyOrderId_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.Empty,
             "ORD-001",
             Guid.NewGuid(),
@@ -56,7 +56,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithEmptyOrderCode_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "",
             Guid.NewGuid(),
@@ -76,7 +76,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithOrderCodeTooLong_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             new string('A', 51),
             Guid.NewGuid(),
@@ -96,7 +96,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithEmptyClientId_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.Empty,
@@ -116,7 +116,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithEmptyClientName_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.NewGuid(),
@@ -136,7 +136,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithClientNameTooLong_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.NewGuid(),
@@ -156,7 +156,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithEmptyClientEmail_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.NewGuid(),
@@ -176,7 +176,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithInvalidClientEmail_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.NewGuid(),
@@ -196,7 +196,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithEmptyVehicleId_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.NewGuid(),
@@ -216,7 +216,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithEmptyVehicleDescription_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.NewGuid(),
@@ -236,7 +236,7 @@ public class CreateBudgetValidatorTests
     [Fact]
     public void Validate_WithVehicleDescriptionTooLong_ShouldHaveError()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "ORD-001",
             Guid.NewGuid(),

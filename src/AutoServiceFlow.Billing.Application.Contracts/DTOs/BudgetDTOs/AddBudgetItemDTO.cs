@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+namespace AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 
-public sealed record AddBudgetItemDTO(
+public sealed record AddBudgetItemDto(
     string Type,
     string Name,
     string Description,

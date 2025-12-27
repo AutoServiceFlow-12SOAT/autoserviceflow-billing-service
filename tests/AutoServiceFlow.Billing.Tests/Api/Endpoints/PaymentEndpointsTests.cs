@@ -1,6 +1,6 @@
 using AutoServiceFlow.Billing.Api.Endpoints.Payments;
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.Create;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.GetById;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.GetByOrderId;
@@ -36,7 +36,7 @@ public class PaymentEndpointsTests
     [Fact]
     public async Task ListPayments_ShouldReturnOk()
     {
-        var response = new PaymentListResponseDTO(new List<PaymentListItemDTO>(), 1, 10, 0, 0);
+        var response = new PaymentListResponseDto(new List<PaymentListItemDto>(), 1, 10, 0, 0);
         _sender.Send(Arg.Any<ListPaymentsQuery>(), Arg.Any<CancellationToken>())
             .Returns(response);
 
@@ -62,8 +62,8 @@ public class PaymentEndpointsTests
     public async Task GetPaymentsByOrderId_ShouldReturnPayments()
     {
         var orderId = Guid.NewGuid();
-        var response = new PaymentListResponseDTO(
-            new List<PaymentListItemDTO>
+        var response = new PaymentListResponseDto(
+            new List<PaymentListItemDto>
             {
                 new(Guid.NewGuid(), "PAY-123", "ORD-123", "Cliente", 100m, PaymentStatus.Pending.ToString(), PaymentMethod.CreditCard.ToString(), DateTime.UtcNow, null)
             },
@@ -80,10 +80,10 @@ public class PaymentEndpointsTests
     [Fact]
     public async Task CreatePayment_WhenSuccess_ShouldReturnCreated()
     {
-        var request = new PaymentRequestDTO(Guid.NewGuid(), "CreditCard");
+        var request = new PaymentRequestDto(Guid.NewGuid(), "CreditCard");
         var response = CreatePaymentResponse(Guid.NewGuid());
         _sender.Send(Arg.Any<CreatePaymentCommand>(), Arg.Any<CancellationToken>())
-            .Returns(Result<PaymentResponseDTO>.Success(response));
+            .Returns(Result<PaymentResponseDto>.Success(response));
 
         var result = await _sender.Send(new CreatePaymentCommand(request));
 
@@ -94,9 +94,9 @@ public class PaymentEndpointsTests
     [Fact]
     public async Task CreatePayment_WhenFailure_ShouldReturnError()
     {
-        var request = new PaymentRequestDTO(Guid.NewGuid(), "CreditCard");
+        var request = new PaymentRequestDto(Guid.NewGuid(), "CreditCard");
         _sender.Send(Arg.Any<CreatePaymentCommand>(), Arg.Any<CancellationToken>())
-            .Returns(Result<PaymentResponseDTO>.Failure("Erro ao criar pagamento"));
+            .Returns(Result<PaymentResponseDto>.Failure("Erro ao criar pagamento"));
 
         var result = await _sender.Send(new CreatePaymentCommand(request));
 
@@ -111,10 +111,10 @@ public class PaymentEndpointsTests
 
         foreach (var method in methods)
         {
-            var request = new PaymentRequestDTO(Guid.NewGuid(), method);
+            var request = new PaymentRequestDto(Guid.NewGuid(), method);
             var response = CreatePaymentResponse(Guid.NewGuid(), method: method);
             _sender.Send(Arg.Any<CreatePaymentCommand>(), Arg.Any<CancellationToken>())
-                .Returns(Result<PaymentResponseDTO>.Success(response));
+                .Returns(Result<PaymentResponseDto>.Success(response));
 
             var result = await _sender.Send(new CreatePaymentCommand(request));
 
@@ -127,7 +127,7 @@ public class PaymentEndpointsTests
     public async Task ListPayments_WithPagination_ShouldReturnCorrectPage()
     {
         var items = Enumerable.Range(1, 5)
-            .Select(i => new PaymentListItemDTO(
+            .Select(i => new PaymentListItemDto(
                 Guid.NewGuid(),
                 $"PAY-{i:000}",
                 $"ORD-{i:000}",
@@ -140,7 +140,7 @@ public class PaymentEndpointsTests
             ))
             .ToList();
 
-        var response = new PaymentListResponseDTO(items, 2, 5, 15, 3);
+        var response = new PaymentListResponseDto(items, 2, 5, 15, 3);
         _sender.Send(Arg.Any<ListPaymentsQuery>(), Arg.Any<CancellationToken>())
             .Returns(response);
 
@@ -152,12 +152,12 @@ public class PaymentEndpointsTests
         result.Items.Should().HaveCount(5);
     }
 
-    private static PaymentResponseDTO CreatePaymentResponse(
+    private static PaymentResponseDto CreatePaymentResponse(
         Guid id, 
         PaymentStatus status = PaymentStatus.Pending, 
         string method = "CreditCard")
     {
-        return new PaymentResponseDTO(
+        return new PaymentResponseDto(
             id,
             "PAY-123456",
             Guid.NewGuid(),

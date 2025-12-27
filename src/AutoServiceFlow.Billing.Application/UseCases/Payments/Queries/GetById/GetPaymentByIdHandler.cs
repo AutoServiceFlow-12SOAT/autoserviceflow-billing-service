@@ -1,12 +1,12 @@
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Domain.Entities.PaymentEntities;
 using AutoServiceFlow.Billing.Domain.Interfaces.PaymentInterfaces;
 using MediatR;
 
 namespace AutoServiceFlow.Billing.Application.UseCases.Payments.Queries.GetById;
 
-public sealed class GetPaymentByIdHandler : IRequestHandler<GetPaymentByIdQuery, PaymentResponseDTO>
+public sealed class GetPaymentByIdHandler : IRequestHandler<GetPaymentByIdQuery, PaymentResponseDto>
 {
     private readonly IPaymentRepository _paymentRepository;
 
@@ -15,7 +15,7 @@ public sealed class GetPaymentByIdHandler : IRequestHandler<GetPaymentByIdQuery,
         _paymentRepository = paymentRepository;
     }
 
-    public async Task<PaymentResponseDTO> Handle(GetPaymentByIdQuery query, CancellationToken ct)
+    public async Task<PaymentResponseDto> Handle(GetPaymentByIdQuery query, CancellationToken ct)
     {
         var payment = await _paymentRepository.GetByIdAsync(query.Id, ct)
             ?? throw new KeyNotFoundException("Pagamento não encontrado.");
@@ -23,7 +23,7 @@ public sealed class GetPaymentByIdHandler : IRequestHandler<GetPaymentByIdQuery,
         return MapToResponse(payment);
     }
 
-    private static PaymentResponseDTO MapToResponse(Payment payment) => new(
+    private static PaymentResponseDto MapToResponse(Payment payment) => new(
         payment.Id,
         payment.Code.Value,
         payment.BudgetId,

@@ -1,12 +1,12 @@
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 using AutoServiceFlow.Billing.Domain.Entities.BudgetEntities;
 using AutoServiceFlow.Billing.Domain.Interfaces.BudgetInterfaces;
 using MediatR;
 
 namespace AutoServiceFlow.Billing.Application.UseCases.Budgets.Queries.GetByOrderId;
 
-public sealed class GetBudgetByOrderIdHandler : IRequestHandler<GetBudgetByOrderIdQuery, BudgetResponseDTO>
+public sealed class GetBudgetByOrderIdHandler : IRequestHandler<GetBudgetByOrderIdQuery, BudgetResponseDto>
 {
     private readonly IBudgetRepository _budgetRepository;
 
@@ -15,7 +15,7 @@ public sealed class GetBudgetByOrderIdHandler : IRequestHandler<GetBudgetByOrder
         _budgetRepository = budgetRepository;
     }
 
-    public async Task<BudgetResponseDTO> Handle(GetBudgetByOrderIdQuery query, CancellationToken ct)
+    public async Task<BudgetResponseDto> Handle(GetBudgetByOrderIdQuery query, CancellationToken ct)
     {
         var budget = await _budgetRepository.GetByOrderIdAsync(query.OrderId, ct)
             ?? throw new KeyNotFoundException("Orçamento não encontrado para esta ordem.");
@@ -23,7 +23,7 @@ public sealed class GetBudgetByOrderIdHandler : IRequestHandler<GetBudgetByOrder
         return MapToResponse(budget);
     }
 
-    private static BudgetResponseDTO MapToResponse(Budget budget) => new(
+    private static BudgetResponseDto MapToResponse(Budget budget) => new(
         budget.Id,
         budget.Code.Value,
         budget.OrderId,
@@ -40,7 +40,7 @@ public sealed class GetBudgetByOrderIdHandler : IRequestHandler<GetBudgetByOrder
         budget.ApprovedAt,
         budget.RejectedAt,
         budget.ExpiresAt,
-        budget.Items.Select(i => new BudgetItemDTO(
+        budget.Items.Select(i => new BudgetItemDto(
             i.Id,
             i.Type,
             i.Name,

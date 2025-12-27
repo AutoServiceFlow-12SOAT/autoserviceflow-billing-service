@@ -1,17 +1,17 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 using FluentAssertions;
 
-namespace AutoServiceFlow.Billing.Tests.Application.Contracts.DTOs;
+namespace AutoServiceFlow.Billing.Tests.Application.Contracts.Dtos;
 
-public class BudgetDTOsTests
+public class BudgetDtosTests
 {
     [Fact]
-    public void BudgetRequestDTO_ShouldBeCreatedCorrectly()
+    public void BudgetRequestDto_ShouldBeCreatedCorrectly()
     {
         var orderId = Guid.NewGuid();
         var clientId = Guid.NewGuid();
         var vehicleId = Guid.NewGuid();
-        var dto = new BudgetRequestDTO(orderId, "ORD-001", clientId, "Carlos Silva", "carlos@email.com", vehicleId, "Honda Civic 2023");
+        var dto = new BudgetRequestDto(orderId, "ORD-001", clientId, "Carlos Silva", "carlos@email.com", vehicleId, "Honda Civic 2023");
 
         dto.OrderId.Should().Be(orderId);
         dto.OrderCode.Should().Be("ORD-001");
@@ -23,21 +23,21 @@ public class BudgetDTOsTests
     }
 
     [Fact]
-    public void BudgetRequestDTO_WithSameValues_ShouldBeEqual()
+    public void BudgetRequestDto_WithSameValues_ShouldBeEqual()
     {
         var orderId = Guid.NewGuid();
         var clientId = Guid.NewGuid();
         var vehicleId = Guid.NewGuid();
-        var dto1 = new BudgetRequestDTO(orderId, "ORD-001", clientId, "Carlos Silva", "carlos@email.com", vehicleId, "Honda Civic 2023");
-        var dto2 = new BudgetRequestDTO(orderId, "ORD-001", clientId, "Carlos Silva", "carlos@email.com", vehicleId, "Honda Civic 2023");
+        var dto1 = new BudgetRequestDto(orderId, "ORD-001", clientId, "Carlos Silva", "carlos@email.com", vehicleId, "Honda Civic 2023");
+        var dto2 = new BudgetRequestDto(orderId, "ORD-001", clientId, "Carlos Silva", "carlos@email.com", vehicleId, "Honda Civic 2023");
 
         dto1.Should().Be(dto2);
     }
 
     [Fact]
-    public void AddBudgetItemDTO_ShouldBeCreatedCorrectly()
+    public void AddBudgetItemDto_ShouldBeCreatedCorrectly()
     {
-        var dto = new AddBudgetItemDTO("Service", "Oil Change", "Complete oil change", 1, 150.00m);
+        var dto = new AddBudgetItemDto("Service", "Oil Change", "Complete oil change", 1, 150.00m);
 
         dto.Type.Should().Be("Service");
         dto.Name.Should().Be("Oil Change");
@@ -47,26 +47,26 @@ public class BudgetDTOsTests
     }
 
     [Fact]
-    public void ApproveBudgetDTO_ShouldBeCreatedCorrectly()
+    public void ApproveBudgetDto_ShouldBeCreatedCorrectly()
     {
-        var dto = new ApproveBudgetDTO("CreditCard");
+        var dto = new ApproveBudgetDto("CreditCard");
 
         dto.PaymentMethod.Should().Be("CreditCard");
     }
 
     [Fact]
-    public void RejectBudgetDTO_ShouldBeCreatedCorrectly()
+    public void RejectBudgetDto_ShouldBeCreatedCorrectly()
     {
-        var dto = new RejectBudgetDTO("Price too high");
+        var dto = new RejectBudgetDto("Price too high");
 
         dto.Reason.Should().Be("Price too high");
     }
 
     [Fact]
-    public void BudgetItemDTO_ShouldBeCreatedCorrectly()
+    public void BudgetItemDto_ShouldBeCreatedCorrectly()
     {
         var id = Guid.NewGuid();
-        var dto = new BudgetItemDTO(id, "Service", "Oil Change", "Complete oil change", 1, 150.00m, 150.00m);
+        var dto = new BudgetItemDto(id, "Service", "Oil Change", "Complete oil change", 1, 150.00m, 150.00m);
 
         dto.Id.Should().Be(id);
         dto.Type.Should().Be("Service");
@@ -78,12 +78,12 @@ public class BudgetDTOsTests
     }
 
     [Fact]
-    public void BudgetListItemDTO_ShouldBeCreatedCorrectly()
+    public void BudgetListItemDto_ShouldBeCreatedCorrectly()
     {
         var id = Guid.NewGuid();
         var createdAt = DateTime.UtcNow;
         var expiresAt = DateTime.UtcNow.AddDays(30);
-        var dto = new BudgetListItemDTO(id, "BUD-001", "ORD-001", "Carlos Silva", "Honda Civic 2023", "Draft", 500.00m, createdAt, expiresAt);
+        var dto = new BudgetListItemDto(id, "BUD-001", "ORD-001", "Carlos Silva", "Honda Civic 2023", "Draft", 500.00m, createdAt, expiresAt);
 
         dto.Id.Should().Be(id);
         dto.Code.Should().Be("BUD-001");
@@ -97,16 +97,16 @@ public class BudgetDTOsTests
     }
 
     [Fact]
-    public void BudgetListResponseDTO_ShouldContainItems()
+    public void BudgetListResponseDto_ShouldContainItems()
     {
         var createdAt = DateTime.UtcNow;
         var expiresAt = DateTime.UtcNow.AddDays(30);
-        var items = new List<BudgetListItemDTO>
+        var items = new List<BudgetListItemDto>
         {
             new(Guid.NewGuid(), "BUD-001", "ORD-001", "Carlos Silva", "Honda Civic 2023", "Draft", 500.00m, createdAt, expiresAt),
             new(Guid.NewGuid(), "BUD-002", "ORD-002", "Maria Santos", "Toyota Corolla 2022", "Approved", 750.00m, createdAt, expiresAt)
         };
-        var dto = new BudgetListResponseDTO(items, 1, 10, 2, 1);
+        var dto = new BudgetListResponseDto(items, 1, 10, 2, 1);
 
         dto.Items.Should().HaveCount(2);
         dto.TotalCount.Should().Be(2);

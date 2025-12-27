@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.AddItem;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Approve;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Create;
@@ -26,7 +26,7 @@ public static class BudgetEndpoints
             return Results.Ok(result);
         })
         .WithName("ListBudgets")
-        .Produces<BudgetListResponseDTO>()
+        .Produces<BudgetListResponseDto>()
         .RequireAuthorization("TechnicianOrAdmin");
 
         group.MapGet("/{id:guid}", async (Guid id, ISender sender) =>
@@ -35,7 +35,7 @@ public static class BudgetEndpoints
             return Results.Ok(result);
         })
         .WithName("GetBudgetById")
-        .Produces<BudgetResponseDTO>()
+        .Produces<BudgetResponseDto>()
         .RequireAuthorization("Authenticated");
 
         group.MapGet("/code/{code}", async (string code, ISender sender) =>
@@ -44,7 +44,7 @@ public static class BudgetEndpoints
             return Results.Ok(result);
         })
         .WithName("GetBudgetByCode")
-        .Produces<BudgetResponseDTO>()
+        .Produces<BudgetResponseDto>()
         .RequireAuthorization("Authenticated");
 
         group.MapGet("/order/{orderId:guid}", async (Guid orderId, ISender sender) =>
@@ -53,10 +53,10 @@ public static class BudgetEndpoints
             return Results.Ok(result);
         })
         .WithName("GetBudgetByOrderId")
-        .Produces<BudgetResponseDTO>()
+        .Produces<BudgetResponseDto>()
         .RequireAuthorization("Authenticated");
 
-        group.MapPost("/", async (BudgetRequestDTO request, ISender sender) =>
+        group.MapPost("/", async (BudgetRequestDto request, ISender sender) =>
         {
             var result = await sender.Send(new CreateBudgetCommand(request));
             return result.IsSuccess
@@ -64,10 +64,10 @@ public static class BudgetEndpoints
                 : Results.BadRequest(new { error = result.Error });
         })
         .WithName("CreateBudget")
-        .Produces<BudgetResponseDTO>(StatusCodes.Status201Created)
+        .Produces<BudgetResponseDto>(StatusCodes.Status201Created)
         .RequireAuthorization("TechnicianOrAdmin");
 
-        group.MapPost("/{id:guid}/items", async (Guid id, AddBudgetItemDTO item, ISender sender) =>
+        group.MapPost("/{id:guid}/items", async (Guid id, AddBudgetItemDto item, ISender sender) =>
         {
             var result = await sender.Send(new AddBudgetItemCommand(id, item));
             return result.IsSuccess
@@ -75,10 +75,10 @@ public static class BudgetEndpoints
                 : Results.BadRequest(new { error = result.Error });
         })
         .WithName("AddBudgetItem")
-        .Produces<BudgetResponseDTO>()
+        .Produces<BudgetResponseDto>()
         .RequireAuthorization("TechnicianOrAdmin");
 
-        group.MapPost("/{id:guid}/approve", async (Guid id, ApproveBudgetDTO request, ISender sender) =>
+        group.MapPost("/{id:guid}/approve", async (Guid id, ApproveBudgetDto request, ISender sender) =>
         {
             var result = await sender.Send(new ApproveBudgetCommand(id, request.PaymentMethod));
             return result.IsSuccess
@@ -88,7 +88,7 @@ public static class BudgetEndpoints
         .WithName("ApproveBudget")
         .RequireAuthorization("Authenticated");
 
-        group.MapPost("/{id:guid}/reject", async (Guid id, RejectBudgetDTO request, ISender sender) =>
+        group.MapPost("/{id:guid}/reject", async (Guid id, RejectBudgetDto request, ISender sender) =>
         {
             var result = await sender.Send(new RejectBudgetCommand(id, request.Reason));
             return result.IsSuccess

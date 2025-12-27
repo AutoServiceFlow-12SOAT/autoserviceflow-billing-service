@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.Services;
 using AutoServiceFlow.Billing.Application.UseCases.Payments.Commands.ProcessWebhook;
 using MediatR;
@@ -15,7 +15,7 @@ public static class WebhookEndpoints
 
         group.MapPost("/mercadopago", async (
             HttpContext context,
-            WebhookPayloadDTO payload,
+            WebhookPayloadDto payload,
             ISender sender,
             IWebhookSignatureValidator signatureValidator,
             ILoggerFactory loggerFactory) =>

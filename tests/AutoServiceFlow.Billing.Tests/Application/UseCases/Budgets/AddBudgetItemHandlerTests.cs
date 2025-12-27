@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.AddItem;
 using AutoServiceFlow.Billing.Domain.Entities.BudgetEntities;
 using AutoServiceFlow.Billing.Domain.Interfaces;
@@ -31,7 +31,7 @@ public class AddBudgetItemHandlerTests
     public async Task Handle_ValidServiceItem_ShouldAddItem()
     {
         var budget = CreateValidBudget();
-        var item = new AddBudgetItemDTO("Service", "Troca de Óleo", "Óleo 5W30", 1, 80m);
+        var item = new AddBudgetItemDto("Service", "Troca de Óleo", "Óleo 5W30", 1, 80m);
 
         _budgetRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
             .Returns(budget);
@@ -49,7 +49,7 @@ public class AddBudgetItemHandlerTests
     public async Task Handle_ValidPartItem_ShouldAddItem()
     {
         var budget = CreateValidBudget();
-        var item = new AddBudgetItemDTO("Part", "Filtro de Óleo", "Original", 2, 35m);
+        var item = new AddBudgetItemDto("Part", "Filtro de Óleo", "Original", 2, 35m);
 
         _budgetRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
             .Returns(budget);
@@ -69,7 +69,7 @@ public class AddBudgetItemHandlerTests
             .Returns((Budget?)null);
 
         var act = async () => await _handler.Handle(
-            new AddBudgetItemCommand(Guid.NewGuid(), new AddBudgetItemDTO("Service", "Teste", "", 1, 50m)),
+            new AddBudgetItemCommand(Guid.NewGuid(), new AddBudgetItemDto("Service", "Teste", "", 1, 50m)),
             CancellationToken.None);
 
         await act.Should().ThrowAsync<KeyNotFoundException>()

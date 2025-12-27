@@ -1,4 +1,4 @@
-namespace AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+namespace AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 
-public sealed record RejectBudgetDTO(string Reason);
+public sealed record RejectBudgetDto(string Reason);
 

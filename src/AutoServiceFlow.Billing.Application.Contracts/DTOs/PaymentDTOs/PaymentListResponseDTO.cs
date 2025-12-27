@@ -1,7 +1,7 @@
-namespace AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+namespace AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 
-public sealed record PaymentListResponseDTO(
-    IEnumerable<PaymentListItemDTO> Items,
+public sealed record PaymentListResponseDto(
+    IEnumerable<PaymentListItemDto> Items,
     int Page,
     int PageSize,
     long TotalCount,

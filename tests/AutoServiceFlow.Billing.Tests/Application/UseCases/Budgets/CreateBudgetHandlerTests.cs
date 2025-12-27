@@ -1,4 +1,4 @@
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
 using AutoServiceFlow.Billing.Application.Services;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Create;
 using AutoServiceFlow.Billing.Domain.Entities.BudgetEntities;
@@ -33,7 +33,7 @@ public class CreateBudgetHandlerTests
     [Fact]
     public async Task Handle_ValidRequest_ShouldCreateBudget()
     {
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             Guid.NewGuid(),
             "OS-001",
             Guid.NewGuid(),
@@ -66,7 +66,7 @@ public class CreateBudgetHandlerTests
     public async Task Handle_DuplicateOrder_ShouldThrowException()
     {
         var orderId = Guid.NewGuid();
-        var request = new BudgetRequestDTO(
+        var request = new BudgetRequestDto(
             orderId,
             "OS-001",
             Guid.NewGuid(),

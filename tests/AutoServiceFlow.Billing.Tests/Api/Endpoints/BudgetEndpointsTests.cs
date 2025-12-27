@@ -1,7 +1,7 @@
 using AutoServiceFlow.Billing.Api.Endpoints.Budgets;
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.BudgetDTOs;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.BudgetDtos;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.AddItem;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Approve;
 using AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Create;
@@ -41,7 +41,7 @@ public class BudgetEndpointsTests
     [Fact]
     public async Task ListBudgets_ShouldReturnOk()
     {
-        var response = new BudgetListResponseDTO(new List<BudgetListItemDTO>(), 1, 10, 0, 0);
+        var response = new BudgetListResponseDto(new List<BudgetListItemDto>(), 1, 10, 0, 0);
         _sender.Send(Arg.Any<ListBudgetsQuery>(), Arg.Any<CancellationToken>())
             .Returns(response);
 
@@ -91,10 +91,10 @@ public class BudgetEndpointsTests
     [Fact]
     public async Task CreateBudget_WhenSuccess_ShouldReturnCreated()
     {
-        var request = new BudgetRequestDTO(Guid.NewGuid(), "ORD-123", Guid.NewGuid(), "Cliente Teste", "cliente@teste.com", Guid.NewGuid(), "Veículo Teste");
+        var request = new BudgetRequestDto(Guid.NewGuid(), "ORD-123", Guid.NewGuid(), "Cliente Teste", "cliente@teste.com", Guid.NewGuid(), "Veículo Teste");
         var response = CreateBudgetResponse(Guid.NewGuid());
         _sender.Send(Arg.Any<CreateBudgetCommand>(), Arg.Any<CancellationToken>())
-            .Returns(Result<BudgetResponseDTO>.Success(response));
+            .Returns(Result<BudgetResponseDto>.Success(response));
 
         var result = await _sender.Send(new CreateBudgetCommand(request));
 
@@ -105,9 +105,9 @@ public class BudgetEndpointsTests
     [Fact]
     public async Task CreateBudget_WhenFailure_ShouldReturnError()
     {
-        var request = new BudgetRequestDTO(Guid.NewGuid(), "ORD-123", Guid.NewGuid(), "Cliente Teste", "cliente@teste.com", Guid.NewGuid(), "Veículo Teste");
+        var request = new BudgetRequestDto(Guid.NewGuid(), "ORD-123", Guid.NewGuid(), "Cliente Teste", "cliente@teste.com", Guid.NewGuid(), "Veículo Teste");
         _sender.Send(Arg.Any<CreateBudgetCommand>(), Arg.Any<CancellationToken>())
-            .Returns(Result<BudgetResponseDTO>.Failure("Erro ao criar orçamento"));
+            .Returns(Result<BudgetResponseDto>.Failure("Erro ao criar orçamento"));
 
         var result = await _sender.Send(new CreateBudgetCommand(request));
 
@@ -119,10 +119,10 @@ public class BudgetEndpointsTests
     public async Task AddBudgetItem_WhenSuccess_ShouldReturnUpdatedBudget()
     {
         var budgetId = Guid.NewGuid();
-        var item = new AddBudgetItemDTO("Service", "Troca de óleo", "Óleo sintético", 1, 150m);
+        var item = new AddBudgetItemDto("Service", "Troca de óleo", "Óleo sintético", 1, 150m);
         var response = CreateBudgetResponse(budgetId);
         _sender.Send(Arg.Any<AddBudgetItemCommand>(), Arg.Any<CancellationToken>())
-            .Returns(Result<BudgetResponseDTO>.Success(response));
+            .Returns(Result<BudgetResponseDto>.Success(response));
 
         var result = await _sender.Send(new AddBudgetItemCommand(budgetId, item));
 
@@ -133,9 +133,9 @@ public class BudgetEndpointsTests
     public async Task AddBudgetItem_WhenFailure_ShouldReturnError()
     {
         var budgetId = Guid.NewGuid();
-        var item = new AddBudgetItemDTO("Service", "Troca de óleo", "Óleo sintético", 1, 150m);
+        var item = new AddBudgetItemDto("Service", "Troca de óleo", "Óleo sintético", 1, 150m);
         _sender.Send(Arg.Any<AddBudgetItemCommand>(), Arg.Any<CancellationToken>())
-            .Returns(Result<BudgetResponseDTO>.Failure("Orçamento não encontrado"));
+            .Returns(Result<BudgetResponseDto>.Failure("Orçamento não encontrado"));
 
         var result = await _sender.Send(new AddBudgetItemCommand(budgetId, item));
 
@@ -148,7 +148,7 @@ public class BudgetEndpointsTests
         var budgetId = Guid.NewGuid();
         var paymentResponse = CreatePaymentResponse(Guid.NewGuid());
         _sender.Send(Arg.Any<ApproveBudgetCommand>(), Arg.Any<CancellationToken>())
-            .Returns(Result<PaymentResponseDTO>.Success(paymentResponse));
+            .Returns(Result<PaymentResponseDto>.Success(paymentResponse));
 
         var result = await _sender.Send(new ApproveBudgetCommand(budgetId, "CreditCard"));
 
@@ -160,7 +160,7 @@ public class BudgetEndpointsTests
     {
         var budgetId = Guid.NewGuid();
         _sender.Send(Arg.Any<ApproveBudgetCommand>(), Arg.Any<CancellationToken>())
-            .Returns(Result<PaymentResponseDTO>.Failure("Orçamento já aprovado"));
+            .Returns(Result<PaymentResponseDto>.Failure("Orçamento já aprovado"));
 
         var result = await _sender.Send(new ApproveBudgetCommand(budgetId, "CreditCard"));
 
@@ -191,9 +191,9 @@ public class BudgetEndpointsTests
         result.IsSuccess.Should().BeFalse();
     }
 
-    private static BudgetResponseDTO CreateBudgetResponse(Guid id, BudgetStatus status = BudgetStatus.Pending)
+    private static BudgetResponseDto CreateBudgetResponse(Guid id, BudgetStatus status = BudgetStatus.Pending)
     {
-        return new BudgetResponseDTO(
+        return new BudgetResponseDto(
             id,
             "BDG-123456",
             Guid.NewGuid(),
@@ -210,13 +210,13 @@ public class BudgetEndpointsTests
             null,
             null,
             DateTime.UtcNow.AddDays(7),
-            new List<BudgetItemDTO>()
+            new List<BudgetItemDto>()
         );
     }
 
-    private static PaymentResponseDTO CreatePaymentResponse(Guid id)
+    private static PaymentResponseDto CreatePaymentResponse(Guid id)
     {
-        return new PaymentResponseDTO(
+        return new PaymentResponseDto(
             id,
             "PAY-123456",
             Guid.NewGuid(),

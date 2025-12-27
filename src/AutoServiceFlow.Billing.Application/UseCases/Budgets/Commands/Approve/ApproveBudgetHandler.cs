@@ -1,5 +1,5 @@
 using AutoServiceFlow.Billing.Application.Common;
-using AutoServiceFlow.Billing.Application.Contracts.DTOs.PaymentDTOs;
+using AutoServiceFlow.Billing.Application.Contracts.Dtos.PaymentDtos;
 using AutoServiceFlow.Billing.Application.Services;
 using AutoServiceFlow.Billing.Domain.Entities.AuditEntities;
 using AutoServiceFlow.Billing.Domain.Entities.PaymentEntities;
@@ -15,7 +15,7 @@ using Microsoft.Extensions.Logging;
 
 namespace AutoServiceFlow.Billing.Application.UseCases.Budgets.Commands.Approve;
 
-public sealed class ApproveBudgetHandler : IRequestHandler<ApproveBudgetCommand, Result<PaymentResponseDTO>>
+public sealed class ApproveBudgetHandler : IRequestHandler<ApproveBudgetCommand, Result<PaymentResponseDto>>
 {
     private readonly IBudgetRepository _budgetRepository;
     private readonly IPaymentRepository _paymentRepository;
@@ -46,7 +46,7 @@ public sealed class ApproveBudgetHandler : IRequestHandler<ApproveBudgetCommand,
         _logger = logger;
     }
 
-    public async Task<Result<PaymentResponseDTO>> Handle(ApproveBudgetCommand command, CancellationToken ct)
+    public async Task<Result<PaymentResponseDto>> Handle(ApproveBudgetCommand command, CancellationToken ct)
     {
         var budget = await _budgetRepository.GetByIdAsync(command.BudgetId, ct)
             ?? throw new KeyNotFoundException("Orçamento não encontrado.");
@@ -147,7 +147,7 @@ public sealed class ApproveBudgetHandler : IRequestHandler<ApproveBudgetCommand,
         return await _mercadoPagoService.CreatePaymentAsync(request, ct);
     }
 
-    private static PaymentResponseDTO MapToResponse(Payment payment) => new(
+    private static PaymentResponseDto MapToResponse(Payment payment) => new(
         payment.Id,
         payment.Code.Value,
         payment.BudgetId,
