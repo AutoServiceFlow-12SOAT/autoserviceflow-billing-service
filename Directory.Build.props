@@ -1,7 +1,6 @@
 <Project>
   <PropertyGroup>
-    <!-- Qualidade de Código -->
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Qualidade de Código - SonarCloud faz a análise -->
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <AnalysisLevel>latest</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

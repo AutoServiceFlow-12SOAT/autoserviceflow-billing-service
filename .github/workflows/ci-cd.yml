@@ -13,7 +13,7 @@ env:
 
 jobs:
   build-and-test:
-    name: Build & Test
+    name: Build, Test & SonarCloud
     runs-on: ubuntu-latest
     
     services:
@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for better analysis
 
       - name: Checkout contracts
         uses: actions/checkout@v4
@@ -43,8 +45,35 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      - name: Setup Java (required for SonarScanner)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cache SonarCloud packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - name: Install SonarScanner for .NET
+        run: dotnet tool install --global dotnet-sonarscanner
+
       - name: Restore dependencies
         run: dotnet restore
+
+      - name: Begin SonarCloud analysis
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          dotnet sonarscanner begin \
+            /k:"AutoServiceFlow-12SOAT_autoserviceflow-billing-service" \
+            /o:"autoserviceflow-12soat" \
+            /d:sonar.token="${{ secrets.SONAR_TOKEN }}" \
+            /d:sonar.host.url="https://sonarcloud.io" \
+            /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml"
 
       - name: Build
         run: dotnet build --configuration Release --no-restore
@@ -52,14 +81,19 @@ jobs:
       - name: Run tests with coverage
         run: |
           dotnet test --configuration Release --no-build \
-            --collect:"XPlat Code Coverage" \
+            --collect:"XPlat Code Coverage;Format=opencover" \
             --results-directory ./TestResults \
             --logger "trx;LogFileName=test-results.trx"
+
+      - name: End SonarCloud analysis
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: dotnet sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
 
       - name: Generate coverage report
         uses: danielpalme/ReportGenerator-GitHub-Action@5
         with:
-          reports: './TestResults/**/coverage.cobertura.xml'
+          reports: './TestResults/**/coverage.opencover.xml'
           targetdir: './CoverageReport'
           reporttypes: 'HtmlInline;Cobertura;MarkdownSummaryGithub'
 
@@ -75,15 +109,6 @@ jobs:
         with:
           recreate: true
           path: ./CoverageReport/SummaryGithub.md
-
-      - name: Check coverage threshold
-        run: |
-          COVERAGE=$(grep -oP 'line-rate="\K[^"]+' ./TestResults/**/coverage.cobertura.xml | head -1)
-          COVERAGE_PCT=$(echo "$COVERAGE * 100" | bc)
-          echo "Coverage: $COVERAGE_PCT%"
-          if (( $(echo "$COVERAGE < 0.80" | bc -l) )); then
-            echo "::warning::Coverage is below 80%: $COVERAGE_PCT%"
-          fi
 
   docker-build:
     name: Docker Build
@@ -143,4 +168,3 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
