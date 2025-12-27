@@ -70,7 +70,7 @@ jobs:
         run: |
           dotnet sonarscanner begin \
             /k:"AutoServiceFlow-12SOAT_autoserviceflow-billing-service" \
-            /o:"autoserviceflow-12soat" \
+            /o:"autoserviceflow" \
             /d:sonar.token="${{ secrets.SONAR_TOKEN }}" \
             /d:sonar.host.url="https://sonarcloud.io" \
             /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml"
