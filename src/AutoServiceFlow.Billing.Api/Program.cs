@@ -2,6 +2,7 @@ using AutoServiceFlow.Billing.Api.Configurations;
 using AutoServiceFlow.Billing.Api.ExceptionHandlers;
 using AutoServiceFlow.Billing.Api.Middlewares;
 using AutoServiceFlow.Billing.Api.Services;
+using AutoServiceFlow.Billing.Api.Swagger;
 using AutoServiceFlow.Billing.Application;
 using AutoServiceFlow.Billing.Infrastructure;
 using AutoServiceFlow.Billing.Infrastructure.Persistence.MongoDB.Context;
@@ -27,18 +28,19 @@ builder.Services.AddProblemDetails();
 builder.Services.AddHealthChecks();
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
-{
-    c.SwaggerDoc("v1", new() { Title = "AutoServiceFlow Billing Service", Version = "v1" });
-});
+builder.Services.AddSwaggerServices();
 
 var app = builder.Build();
 
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Billing Service v1");
+    c.RoutePrefix = "swagger";
+});
+
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-
     await DatabaseSeeder.SeedAsync(app.Services);
 }
 
