@@ -20,26 +20,7 @@ public sealed class GetPaymentByIdHandler : IRequestHandler<GetPaymentByIdQuery,
         var payment = await _paymentRepository.GetByIdAsync(query.Id, ct)
             ?? throw new KeyNotFoundException("Pagamento não encontrado.");
 
-        return MapToResponse(payment);
+        return PaymentMapper.ToResponse(payment);
     }
-
-    private static PaymentResponseDto MapToResponse(Payment payment) => new(
-        payment.Id,
-        payment.Code.Value,
-        payment.BudgetId,
-        payment.BudgetCode,
-        payment.OrderId,
-        payment.OrderCode,
-        payment.ClientId,
-        payment.ClientName,
-        payment.Amount.Amount,
-        payment.Status.ToString(),
-        payment.Method.ToString(),
-        payment.ExternalId?.Value,
-        payment.ExternalUrl,
-        payment.FailureReason,
-        payment.CreatedAt,
-        payment.ProcessedAt,
-        payment.CompletedAt);
 }
 

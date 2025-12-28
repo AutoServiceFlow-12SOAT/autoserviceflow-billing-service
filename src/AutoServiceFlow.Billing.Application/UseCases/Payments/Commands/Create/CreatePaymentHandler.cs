@@ -57,26 +57,7 @@ public sealed class CreatePaymentHandler : IRequestHandler<CreatePaymentCommand,
             await _paymentRepository.AddAsync(payment, ct);
         }, ct);
 
-        return Result.Success(MapToResponse(payment));
+        return Result.Success(PaymentMapper.ToResponse(payment));
     }
-
-    private static PaymentResponseDto MapToResponse(Payment payment) => new(
-        payment.Id,
-        payment.Code.Value,
-        payment.BudgetId,
-        payment.BudgetCode,
-        payment.OrderId,
-        payment.OrderCode,
-        payment.ClientId,
-        payment.ClientName,
-        payment.Amount.Amount,
-        payment.Status.ToString(),
-        payment.Method.ToString(),
-        payment.ExternalId?.Value,
-        payment.ExternalUrl,
-        payment.FailureReason,
-        payment.CreatedAt,
-        payment.ProcessedAt,
-        payment.CompletedAt);
 }
 

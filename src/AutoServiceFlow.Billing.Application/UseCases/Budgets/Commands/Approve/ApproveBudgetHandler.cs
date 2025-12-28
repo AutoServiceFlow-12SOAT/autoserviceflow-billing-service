@@ -122,7 +122,7 @@ public sealed class ApproveBudgetHandler : IRequestHandler<ApproveBudgetCommand,
             additionalInfo: $"Pagamento {payment.Code.Value} criado via Mercado Pago. URL: {payment.ExternalUrl}",
             ct: ct);
 
-        return Result.Success(MapToResponse(payment));
+        return Result.Success(Payments.PaymentMapper.ToResponse(payment));
     }
 
     private async Task<MercadoPagoPaymentResult> CreateMercadoPagoPaymentAsync(
@@ -146,23 +146,4 @@ public sealed class ApproveBudgetHandler : IRequestHandler<ApproveBudgetCommand,
 
         return await _mercadoPagoService.CreatePaymentAsync(request, ct);
     }
-
-    private static PaymentResponseDto MapToResponse(Payment payment) => new(
-        payment.Id,
-        payment.Code.Value,
-        payment.BudgetId,
-        payment.BudgetCode,
-        payment.OrderId,
-        payment.OrderCode,
-        payment.ClientId,
-        payment.ClientName,
-        payment.Amount.Amount,
-        payment.Status.ToString(),
-        payment.Method.ToString(),
-        payment.ExternalId?.Value,
-        payment.ExternalUrl,
-        payment.FailureReason,
-        payment.CreatedAt,
-        payment.ProcessedAt,
-        payment.CompletedAt);
 }

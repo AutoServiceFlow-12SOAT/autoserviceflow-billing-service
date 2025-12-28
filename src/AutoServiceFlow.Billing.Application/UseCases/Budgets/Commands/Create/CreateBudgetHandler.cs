@@ -63,32 +63,6 @@ public sealed class CreateBudgetHandler : IRequestHandler<CreateBudgetCommand, R
             additionalInfo: $"Orçamento {budget.Code.Value} criado para ordem {budget.OrderCode}",
             ct: ct);
 
-        return Result.Success(MapToResponse(budget));
+        return Result.Success(BudgetMapper.ToResponse(budget));
     }
-
-    private static BudgetResponseDto MapToResponse(Budget budget) => new(
-        budget.Id,
-        budget.Code.Value,
-        budget.OrderId,
-        budget.OrderCode,
-        budget.ClientId,
-        budget.ClientName,
-        budget.ClientEmail,
-        budget.VehicleId,
-        budget.VehicleDescription,
-        budget.Status.ToString(),
-        budget.TotalAmount.Amount,
-        budget.Notes,
-        budget.CreatedAt,
-        budget.ApprovedAt,
-        budget.RejectedAt,
-        budget.ExpiresAt,
-        budget.Items.Select(i => new BudgetItemDto(
-            i.Id,
-            i.Type,
-            i.Name,
-            i.Description,
-            i.Quantity,
-            i.UnitPrice.Amount,
-            i.TotalPrice.Amount)));
 }
