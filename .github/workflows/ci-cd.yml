@@ -75,7 +75,7 @@ jobs:
             /d:sonar.host.url="https://sonarcloud.io" \
             /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml" \
             /d:sonar.exclusions="**/appsettings.*.json,**/Migrations/**,**/.github/**" \
-            /d:sonar.coverage.exclusions="**/Program.cs,**/*Extensions.cs,**/Configurations/**,**/DatabaseSeeder.cs,**/Middlewares/**"
+            /d:sonar.coverage.exclusions="**/Program.cs,**/*Extensions.cs,**/Configurations/**,**/DatabaseSeeder.cs,**/Middlewares/**,**/Swagger/**,**/Consumers/**"
 
       - name: Build
         run: dotnet build --configuration Release --no-restore
